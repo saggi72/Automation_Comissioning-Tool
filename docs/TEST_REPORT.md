@@ -7,15 +7,15 @@
 | Loại test | Số lượng | Kết quả |
 |---|---|---|
 | Unit tests | 87 | PASS |
-| Integration tests (production, knowledge, checklist, report, backup, troubleshooting, repositories, project/I/O/network) | 148 | PASS |
-| UI smoke tests (pytest-qt, offscreen) | 24 | PASS |
-| **Tổng** | **259** | **PASS** |
+| Integration tests (production, knowledge, checklist, report, backup, troubleshooting, repositories, project/I/O/network) | 151 | PASS |
+| UI smoke tests (pytest-qt, offscreen) | 23 | PASS |
+| **Tổng** | **261** | **PASS** |
 
 ### Lệnh đã chạy
 
 ```bash
 python -m pytest tests/ -q
-# 259 passed
+# 261 passed
 ```
 
 ### Kiểm tra khởi chạy ứng dụng
@@ -28,7 +28,12 @@ python -m pytest tests/ -q
 
 - Production Analyzer: import CSV/Excel, OEE/UPH/MTBF/MTTR, Pareto, cycle time, trend; 3 chart.
 - Knowledge Base: CRUD + attach + search theo text/tag/category + liên kết machine/device.
-- OEE unit test với giá trị tính tay (A×P×Q).
+- OEE được kiểm chứng với giá trị tính tay (A×P×Q) trong integration test.
+
+### Sau review độc lập — các fix đã áp dụng
+
+- **Important:** Excel date cells chuyển thành ISO date (trước đó thành datetime string, phá date-range filter); thêm Excel roundtrip test với date cell thật.
+- **Minor:** `_to_int` xử lý comma decimals; detail panel refresh sau edit; xóa dead code (`PLACEHOLDERS`, `placeholder.py`); `html` import lên đầu module; docs counts chính xác.
 
 ## M07 — Integration & Release (2026-12-18)
 

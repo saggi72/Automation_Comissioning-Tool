@@ -68,8 +68,6 @@ NAV_ITEMS = [
     ("Settings", "fa5s.cog"),
 ]
 
-PLACEHOLDERS = {}
-
 
 class LogViewerDock(QDockWidget):
     """Dockable log viewer fed by a logging handler."""

@@ -122,7 +122,7 @@ Repository là project khởi tạo trống. Toàn bộ AFET được xây dựn
 | UI Production | PASS | Machine selector, import, 8 stat cards, 3 chart QPainter |
 | UI Knowledge Base | PASS | Search/filter, bảng, detail panel HTML-escaped, dialogs |
 | Placeholder còn lại | — | **Không còn** — cả 14 khu vực đều có chức năng thật |
-| Tests | PASS | 259/259 (unit + integration + UI smoke) |
+| Tests | PASS | 261/261 (unit + integration + UI smoke) |
 
 ---
 

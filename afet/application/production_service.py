@@ -10,6 +10,7 @@ from __future__ import annotations
 import csv
 import logging
 from dataclasses import dataclass, field
+from datetime import date, datetime
 from pathlib import Path
 
 from afet.domain import entities
@@ -353,6 +354,10 @@ def _read_excel_rows(file_path: Path) -> list[list[str]]:
 def _cell_to_text(cell: object) -> str:
     if cell is None:
         return ""
+    if isinstance(cell, datetime):
+        return cell.date().isoformat()
+    if isinstance(cell, date):
+        return cell.isoformat()
     if isinstance(cell, float) and cell.is_integer():
         return str(int(cell))
     return str(cell)
@@ -366,7 +371,7 @@ def _to_float(value: object) -> float:
 
 
 def _to_int(value: object) -> int:
-    text = str(value or "").strip()
+    text = str(value or "").strip().replace(",", ".")
     if not text:
         return 0
     return int(float(text))

@@ -10,7 +10,12 @@
 - `KnowledgeService`: CRUD tài liệu, attach file (copy vào storage), search text/tag/category, liên kết machine/device.
 - UI: Production page (machine selector, import, 8 stat cards, 3 chart QPainter) + Knowledge Base page (search/filter, bảng, detail panel HTML-escaped, dialogs) — thay thế 2 placeholder cuối cùng.
 - Sample data: `samples/production_sample.csv`, `samples/downtime_sample.csv`.
-- Tests: 259 tests (unit + integration + UI smoke) — tất cả PASS.
+- Tests: 261 tests (unit + integration + UI smoke) — tất cả PASS.
+
+### Fixed (sau review độc lập)
+
+- Excel date cells chuyển thành ISO date (trước đó thành datetime string phá date-range filter) + Excel roundtrip test.
+- `_to_int` xử lý comma decimals; detail panel refresh sau edit; xóa dead code; docs counts chính xác.
 
 ### Notes
 

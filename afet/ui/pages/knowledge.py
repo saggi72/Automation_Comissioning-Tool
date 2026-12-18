@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import html as html_module
 import os
 import subprocess
 import sys
@@ -187,8 +188,6 @@ class KnowledgePage(QWidget):
             ("File", document.file_path or "—"),
             ("Description", document.description or "—"),
         ]
-        import html as html_module
-
         parts = [f"<h3>{html_module.escape(document.title)}</h3><table>"]
         for key, value in rows:
             parts.append(
@@ -238,6 +237,7 @@ class KnowledgePage(QWidget):
             QMessageBox.critical(self, "Edit Document", str(error))
             return
         self.refresh()
+        self._on_selection_changed()
         self.data_changed.emit()
 
     def _attach_file(self) -> None:

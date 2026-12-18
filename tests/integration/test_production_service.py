@@ -130,3 +130,35 @@ def test_import_writes_audit_log(production_service, machine, tmp_path, service)
 def test_import_rejects_unknown_machine(production_service, tmp_path):
     with pytest.raises(ValidationError):
         production_service.import_production_data(9999, _write(tmp_path, "p.csv", PRODUCTION_CSV))
+
+
+def test_import_excel_with_real_date_cells(production_service, machine, tmp_path):
+    """Excel date cells must become ISO dates, not datetime strings."""
+    openpyxl = pytest.importorskip("openpyxl")
+    from datetime import date
+
+    workbook = openpyxl.Workbook()
+    sheet = workbook.active
+    sheet.append(["Date", "Planned Minutes", "Run Minutes", "Units Produced", "Good Units", "Ideal Cycle Time (s)"])
+    sheet.append([date(2026, 12, 1), 480, 400, 1000, 950, 20])
+    sheet.append([date(2026, 12, 2), 480, 450, 1200, 1180, 20])
+    path = tmp_path / "prod.xlsx"
+    workbook.save(path)
+
+    result = production_service.import_production_data(machine.id, path)
+    assert result.created == 2
+    assert result.errors == []
+
+    summary = production_service.oee_summary(machine.id, date_to="2026-12-02")
+    assert summary.records == 2  # date-range filter includes the last day
+
+    trend = production_service.oee_trend(machine.id)
+    assert trend[0][0] == "2026-12-01"
+    assert trend[1][0] == "2026-12-02"
+
+
+def test_to_int_handles_comma_decimals():
+    from afet.application.production_service import _to_int
+
+    assert _to_int("1,5") == 1
+    assert _to_int("1000") == 1000
