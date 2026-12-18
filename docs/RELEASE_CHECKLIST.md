@@ -50,10 +50,11 @@ Quy trình phát hành cho từng phiên bản AFET. Đánh dấu PASS/FAIL/NOT_
 
 | Bước | Trạng thái | Ghi chú |
 |---|---|---|
-| Tests | PASS | 234/234 |
+| Tests | PASS | 236/236 (sau fix bảo mật) |
 | App smoke | PASS | exit 0, offscreen |
 | Build PyInstaller | PASS | dist/AFET/AFET.exe — chạy ổn định, migrations 0001→0006 OK |
 | Commit baseline | PASS | `094a0e4` — 123 files, 15.269 dòng |
 | Tag v1.0.0 | PASS | Tag local trên master |
-| Security Review | NOT_VERIFIED | Chờ người dùng chạy /security-review |
+| Security audit thủ công | PASS | `docs/SECURITY_AUDIT.md` — 0 Critical/High, 2 Minor đã sửa (`3e35b13`) |
+| Security Review (ANBM chính thức) | NOT_VERIFIED | Cần chạy /security-review trong môi trường có Sandbox |
 | Code signing | NOT_APPLICABLE | Baseline chưa ký số |
