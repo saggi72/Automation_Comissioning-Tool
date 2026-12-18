@@ -321,3 +321,48 @@ class ChecklistItemModel(TimestampMixin, Base):
     tested_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
 
     checklist: Mapped[ChecklistModel] = relationship(back_populates="items")
+
+
+class ProductionRecordModel(TimestampMixin, Base):
+    __tablename__ = "production_records"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    machine_id: Mapped[int | None] = mapped_column(
+        ForeignKey("machines.id", ondelete="SET NULL"), nullable=True, index=True
+    )
+    record_date: Mapped[str] = mapped_column(String(20), nullable=False, index=True)
+    planned_minutes: Mapped[float] = mapped_column(Float, default=0.0, nullable=False)
+    run_minutes: Mapped[float] = mapped_column(Float, default=0.0, nullable=False)
+    downtime_minutes: Mapped[float] = mapped_column(Float, default=0.0, nullable=False)
+    units_produced: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    good_units: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    ideal_cycle_time_s: Mapped[float] = mapped_column(Float, default=0.0, nullable=False)
+
+
+class DowntimeEventModel(TimestampMixin, Base):
+    __tablename__ = "downtime_events"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    machine_id: Mapped[int | None] = mapped_column(
+        ForeignKey("machines.id", ondelete="SET NULL"), nullable=True, index=True
+    )
+    record_date: Mapped[str] = mapped_column(String(20), nullable=False, index=True)
+    reason: Mapped[str] = mapped_column(String(300), nullable=False, index=True)
+    duration_minutes: Mapped[float] = mapped_column(Float, default=0.0, nullable=False)
+
+
+class KnowledgeDocumentModel(TimestampMixin, Base):
+    __tablename__ = "knowledge_documents"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    title: Mapped[str] = mapped_column(String(300), nullable=False, index=True)
+    category: Mapped[str] = mapped_column(String(50), default="Other", nullable=False, index=True)
+    tags: Mapped[str] = mapped_column(String(500), default="", nullable=False)
+    description: Mapped[str] = mapped_column(Text, default="", nullable=False)
+    file_path: Mapped[str] = mapped_column(String(1000), default="", nullable=False)
+    machine_id: Mapped[int | None] = mapped_column(
+        ForeignKey("machines.id", ondelete="SET NULL"), nullable=True, index=True
+    )
+    device_id: Mapped[int | None] = mapped_column(
+        ForeignKey("devices.id", ondelete="SET NULL"), nullable=True, index=True
+    )

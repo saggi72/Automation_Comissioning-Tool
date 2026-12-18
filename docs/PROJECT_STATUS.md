@@ -109,6 +109,23 @@ Repository là project khởi tạo trống. Toàn bộ AFET được xây dựn
 
 ---
 
+# Cập nhật M08 — Production Analyzer & Knowledge Base (2026-12-18)
+
+## Trạng thái: IMPLEMENTED — chờ review
+
+| Hạng mục | Trạng thái | Ghi chú |
+|---|---|---|
+| Domain | PASS | KnowledgeCategory, ProductionRecord, DowntimeEvent, KnowledgeDocument + validation |
+| Database + migration | PASS | Alembic `0007_production_knowledge`, 3 bảng mới |
+| ProductionService | PASS | Import CSV/Excel, OEE, UPH, MTBF/MTTR, Pareto, cycle time, trend |
+| KnowledgeService | PASS | CRUD, attach file, search text/tag/category, liên kết machine/device |
+| UI Production | PASS | Machine selector, import, 8 stat cards, 3 chart QPainter |
+| UI Knowledge Base | PASS | Search/filter, bảng, detail panel HTML-escaped, dialogs |
+| Placeholder còn lại | — | **Không còn** — cả 14 khu vực đều có chức năng thật |
+| Tests | PASS | 259/259 (unit + integration + UI smoke) |
+
+---
+
 # Cập nhật M07 — Integration & Release (2026-12-18)
 
 ## Trạng thái: IMPLEMENTED — chờ review

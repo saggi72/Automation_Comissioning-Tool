@@ -114,3 +114,19 @@ class ChecklistItemStatus(str, Enum):
     NOT_VERIFIED = "NOT_VERIFIED"
     NOT_APPLICABLE = "NOT_APPLICABLE"
     WAIVED = "WAIVED"
+
+
+class KnowledgeCategory(str, Enum):
+    """Knowledge base document categories."""
+
+    ELECTRICAL_DRAWING = "Electrical Drawing"
+    PNEUMATIC_DRAWING = "Pneumatic Drawing"
+    PLC_DOCUMENTATION = "PLC Documentation"
+    HMI_DOCUMENTATION = "HMI Documentation"
+    DATASHEET = "Datasheet"
+    MANUAL = "Manual"
+    WIRING_DIAGRAM = "Wiring Diagram"
+    NETWORK_DIAGRAM = "Network Diagram"
+    MAINTENANCE_PROCEDURE = "Maintenance Procedure"
+    COMMISSIONING_RECORD = "Commissioning Record"
+    OTHER = "Other"

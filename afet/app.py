@@ -10,7 +10,9 @@ from PyQt6.QtWidgets import QApplication
 from afet.application.backup_service import BackupService
 from afet.application.checklist_service import ChecklistService
 from afet.application.io_service import IoService
+from afet.application.knowledge_service import KnowledgeService
 from afet.application.network_service import NetworkService
+from afet.application.production_service import ProductionService
 from afet.application.project_service import ProjectService
 from afet.application.report_service import ReportService
 from afet.application.troubleshooting_service import TroubleshootingService
@@ -33,6 +35,8 @@ def build_services(
     TroubleshootingService,
     ChecklistService,
     ReportService,
+    ProductionService,
+    KnowledgeService,
 ]:
     """Initialize database and return the application services."""
     engine = init_database(paths.db_path)
@@ -47,6 +51,8 @@ def build_services(
         TroubleshootingService(session_factory, audit_logger),
         ChecklistService(session_factory, audit_logger),
         ReportService(session_factory, audit_logger),
+        ProductionService(session_factory, audit_logger),
+        KnowledgeService(session_factory, audit_logger, paths.documents_dir),
     )
 
 
@@ -69,6 +75,8 @@ def run() -> int:
         troubleshooting_service,
         checklist_service,
         report_service,
+        production_service,
+        knowledge_service,
     ) = build_services(paths)
     window = MainWindow(
         project_service,
@@ -78,6 +86,8 @@ def run() -> int:
         troubleshooting_service,
         checklist_service,
         report_service,
+        production_service,
+        knowledge_service,
         paths,
     )
     window.show()

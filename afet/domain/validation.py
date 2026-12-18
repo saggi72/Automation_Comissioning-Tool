@@ -4,7 +4,17 @@ from __future__ import annotations
 
 import ipaddress
 
-from afet.domain.entities import Alarm, Backup, Checklist, ChecklistItem, Device, IoPoint
+from afet.domain.entities import (
+    Alarm,
+    Backup,
+    Checklist,
+    ChecklistItem,
+    Device,
+    DowntimeEvent,
+    IoPoint,
+    KnowledgeDocument,
+    ProductionRecord,
+)
 from afet.domain.enums import (
     AlarmSeverity,
     BackupCategory,
@@ -13,6 +23,7 @@ from afet.domain.enums import (
     ChecklistType,
     IoTestStatus,
     IoType,
+    KnowledgeCategory,
 )
 
 
@@ -105,4 +116,44 @@ def validate_checklist_item(item: ChecklistItem) -> list[str]:
     errors += validate_required(item.description, "Description")
     if item.status not in {s.value for s in ChecklistItemStatus}:
         errors.append(f"Invalid item status: {item.status}")
+    return errors
+
+
+def validate_production_record(record: ProductionRecord) -> list[str]:
+    """Validate a production record entity."""
+    errors: list[str] = []
+    errors += validate_required(record.record_date, "Date")
+    errors += validate_required(record.machine_id, "Machine")
+    if record.planned_minutes <= 0:
+        errors.append("Planned minutes must be greater than 0")
+    if record.run_minutes < 0 or record.downtime_minutes < 0:
+        errors.append("Run and downtime minutes cannot be negative")
+    if record.run_minutes > record.planned_minutes:
+        errors.append("Run minutes cannot exceed planned minutes")
+    if record.units_produced < 0 or record.good_units < 0:
+        errors.append("Unit counts cannot be negative")
+    if record.good_units > record.units_produced:
+        errors.append("Good units cannot exceed units produced")
+    if record.ideal_cycle_time_s < 0:
+        errors.append("Ideal cycle time cannot be negative")
+    return errors
+
+
+def validate_downtime_event(event: DowntimeEvent) -> list[str]:
+    """Validate a downtime event entity."""
+    errors: list[str] = []
+    errors += validate_required(event.record_date, "Date")
+    errors += validate_required(event.machine_id, "Machine")
+    errors += validate_required(event.reason, "Reason")
+    if event.duration_minutes <= 0:
+        errors.append("Duration must be greater than 0")
+    return errors
+
+
+def validate_knowledge_document(document: KnowledgeDocument) -> list[str]:
+    """Validate a knowledge base document entity."""
+    errors: list[str] = []
+    errors += validate_required(document.title, "Title")
+    if document.category not in {c.value for c in KnowledgeCategory}:
+        errors.append(f"Invalid category: {document.category}")
     return errors

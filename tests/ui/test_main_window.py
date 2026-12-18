@@ -14,7 +14,9 @@ import pytest  # noqa: E402
 from afet.application.backup_service import BackupService  # noqa: E402
 from afet.application.checklist_service import ChecklistService  # noqa: E402
 from afet.application.io_service import IoService  # noqa: E402
+from afet.application.knowledge_service import KnowledgeService  # noqa: E402
 from afet.application.network_service import NetworkService  # noqa: E402
+from afet.application.production_service import ProductionService  # noqa: E402
 from afet.application.project_service import ProjectService  # noqa: E402
 from afet.application.report_service import ReportService  # noqa: E402
 from afet.application.troubleshooting_service import TroubleshootingService  # noqa: E402
@@ -37,6 +39,8 @@ def window(qtbot, tmp_path, audit_logger, comm_logger):
     troubleshooting_service = TroubleshootingService(factory, audit_logger)
     checklist_service = ChecklistService(factory, audit_logger)
     report_service = ReportService(factory, audit_logger)
+    production_service = ProductionService(factory, audit_logger)
+    knowledge_service = KnowledgeService(factory, audit_logger, paths.documents_dir)
     main_window = MainWindow(
         service,
         io_service,
@@ -45,6 +49,8 @@ def window(qtbot, tmp_path, audit_logger, comm_logger):
         troubleshooting_service,
         checklist_service,
         report_service,
+        production_service,
+        knowledge_service,
         paths,
     )
     qtbot.addWidget(main_window)
@@ -332,3 +338,45 @@ def test_reports_page_exports_html(window, tmp_path):
     out = tmp_path / "report.html"
     main_window._report_service.export(report, out)
     assert "Commissioning Report" in out.read_text(encoding="utf-8")
+
+
+def test_production_page_shows_oee_after_import(window, tmp_path):
+    main_window, service, _ = window
+    project = service.create_project("P")
+    plant = service.create_plant(project.id, "PL")
+    line = service.create_line(plant.id, "L")
+    machine = service.create_machine(line.id, "M")
+    csv_path = tmp_path / "prod.csv"
+    csv_path.write_text(
+        "Date,Planned Minutes,Run Minutes,Units Produced,Good Units,Ideal Cycle Time (s)\n"
+        "2026-12-01,480,400,1000,950,20\n",
+        encoding="utf-8",
+    )
+    main_window._production_service.import_production_data(machine.id, csv_path)
+    page = main_window._pages["Production"]
+    page.refresh()
+    index = page._machine_combo.findData(machine.id)
+    page._machine_combo.setCurrentIndex(index)
+    assert page._card_oee.value_label.text() != "—"
+    assert page._card_records.value_label.text() == "1"
+
+
+def test_knowledge_page_lists_and_searches(window):
+    main_window, _, _ = window
+    from afet.domain.entities import KnowledgeDocument
+
+    page = main_window._pages["Knowledge Base"]
+    assert page._table.rowCount() == 0
+    main_window._knowledge_service.create_document(
+        KnowledgeDocument(title="Servo Manual", category="Manual", tags="omron, servo")
+    )
+    page.refresh()
+    assert page._table.rowCount() == 1
+    page._table.selectRow(0)
+    assert "Servo Manual" in page._details.toHtml()
+    page._search.setText("omron")
+    page.refresh()
+    assert page._table.rowCount() == 1
+    page._search.setText("nothing-matches")
+    page.refresh()
+    assert page._table.rowCount() == 0

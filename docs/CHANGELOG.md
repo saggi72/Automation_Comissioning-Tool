@@ -1,5 +1,22 @@
 # AFET — Changelog
 
+## [M08] — 2026-12-18
+
+### Added
+
+- Domain: `KnowledgeCategory` (11 loại tài liệu); entities `ProductionRecord`, `DowntimeEvent`, `KnowledgeDocument`; validation đầy đủ.
+- Database: bảng `production_records`, `downtime_events`, `knowledge_documents` + Alembic migration `0007_production_knowledge`.
+- `ProductionService`: import production data + downtime events (CSV/Excel, lỗi từng dòng), OEE (Availability × Performance × Quality), UPH, MTBF/MTTR, downtime Pareto, cycle time distribution, OEE trend theo ngày.
+- `KnowledgeService`: CRUD tài liệu, attach file (copy vào storage), search text/tag/category, liên kết machine/device.
+- UI: Production page (machine selector, import, 8 stat cards, 3 chart QPainter) + Knowledge Base page (search/filter, bảng, detail panel HTML-escaped, dialogs) — thay thế 2 placeholder cuối cùng.
+- Sample data: `samples/production_sample.csv`, `samples/downtime_sample.csv`.
+- Tests: 259 tests (unit + integration + UI smoke) — tất cả PASS.
+
+### Notes
+
+- OEE được unit test với giá trị tính tay; chia 0 xử lý an toàn.
+- Import giới hạn 50 MB; audit log sanitize CR/LF.
+
 ## [M07] — 2026-12-18
 
 ### Added

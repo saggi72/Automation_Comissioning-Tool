@@ -28,8 +28,10 @@ from afet.application.checklist_service import ChecklistService
 from afet.application.io_service import IoService
 from afet.application.network_service import NetworkService
 from afet.application.project_service import ProjectService
+from afet.application.production_service import ProductionService
 from afet.application.report_service import ReportService
 from afet.application.troubleshooting_service import TroubleshootingService
+from afet.application.knowledge_service import KnowledgeService
 from afet.config import AppPaths
 from afet.ui.pages.backup import BackupPage
 from afet.ui.pages.checklist import ChecklistPage
@@ -37,9 +39,10 @@ from afet.ui.pages.commissioning import CommissioningPage
 from afet.ui.pages.dashboard import DashboardPage
 from afet.ui.pages.devices import DevicesPage
 from afet.ui.pages.electrical import ElectricalPage
+from afet.ui.pages.knowledge import KnowledgePage
 from afet.ui.pages.motion import MotionPage
 from afet.ui.pages.network import NetworkPage
-from afet.ui.pages.placeholder import PlaceholderPage
+from afet.ui.pages.production import ProductionPage
 from afet.ui.pages.project_manager import ProjectManagerPage
 from afet.ui.pages.reports import ReportsPage
 from afet.ui.pages.settings import SettingsPage
@@ -65,10 +68,7 @@ NAV_ITEMS = [
     ("Settings", "fa5s.cog"),
 ]
 
-PLACEHOLDERS = {
-    "Production": ("Production Analyzer", "Future", "Production data analysis: OEE, downtime, trends."),
-    "Knowledge Base": ("Knowledge Base", "Future", "Document and knowledge management."),
-}
+PLACEHOLDERS = {}
 
 
 class LogViewerDock(QDockWidget):
@@ -114,6 +114,8 @@ class MainWindow(QMainWindow):
         troubleshooting_service: TroubleshootingService,
         checklist_service: ChecklistService,
         report_service: ReportService,
+        production_service: ProductionService,
+        knowledge_service: KnowledgeService,
         paths: AppPaths,
         parent=None,
     ):
@@ -125,6 +127,8 @@ class MainWindow(QMainWindow):
         self._troubleshooting_service = troubleshooting_service
         self._checklist_service = checklist_service
         self._report_service = report_service
+        self._production_service = production_service
+        self._knowledge_service = knowledge_service
         self._paths = paths
         self.setWindowTitle(f"Automation Field Engineer Toolkit (AFET) v{__version__}")
         self.resize(1440, 900)
@@ -164,6 +168,8 @@ class MainWindow(QMainWindow):
         self._motion_page = MotionPage()
         self._checklist_page = ChecklistPage(self._checklist_service, self._service)
         self._reports_page = ReportsPage(self._report_service)
+        self._production_page = ProductionPage(self._production_service, self._service)
+        self._knowledge_page = KnowledgePage(self._knowledge_service, self._service)
         self._devices_page = DevicesPage(self._service, self._paths)
         self._settings_page = SettingsPage(self._paths)
 
@@ -175,12 +181,12 @@ class MainWindow(QMainWindow):
         self._pages["Troubleshooting"] = self._troubleshooting_page
         self._pages["Electrical"] = self._electrical_page
         self._pages["Motion"] = self._motion_page
+        self._pages["Production"] = self._production_page
         self._pages["Checklist"] = self._checklist_page
         self._pages["Reports"] = self._reports_page
+        self._pages["Knowledge Base"] = self._knowledge_page
         self._pages["Devices"] = self._devices_page
         self._pages["Settings"] = self._settings_page
-        for name, (title, milestone, description) in PLACEHOLDERS.items():
-            self._pages[name] = PlaceholderPage(title, milestone, description)
 
         for name, _ in NAV_ITEMS:
             self._stack.addWidget(self._pages[name])
@@ -288,6 +294,8 @@ class MainWindow(QMainWindow):
         self._backup_page.data_changed.connect(self._dashboard.refresh)
         self._troubleshooting_page.data_changed.connect(self._dashboard.refresh)
         self._checklist_page.data_changed.connect(self._dashboard.refresh)
+        self._production_page.data_changed.connect(self._dashboard.refresh)
+        self._knowledge_page.data_changed.connect(self._dashboard.refresh)
 
     # -- navigation ------------------------------------------------------
     def navigate(self, name: str) -> None:

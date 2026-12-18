@@ -1,5 +1,35 @@
 # AFET — Test Report
 
+## M08 — Production Analyzer & Knowledge Base (2026-12-18)
+
+### Kết quả
+
+| Loại test | Số lượng | Kết quả |
+|---|---|---|
+| Unit tests | 87 | PASS |
+| Integration tests (production, knowledge, checklist, report, backup, troubleshooting, repositories, project/I/O/network) | 148 | PASS |
+| UI smoke tests (pytest-qt, offscreen) | 24 | PASS |
+| **Tổng** | **259** | **PASS** |
+
+### Lệnh đã chạy
+
+```bash
+python -m pytest tests/ -q
+# 259 passed
+```
+
+### Kiểm tra khởi chạy ứng dụng
+
+- Chạy offscreen với `AFET_DATA_DIR` tạm: exit code 0.
+- Migration `0007_production_knowledge` áp dụng thành công.
+- Điều hướng đủ 14 khu vực — không còn placeholder.
+
+### Phạm vi M08
+
+- Production Analyzer: import CSV/Excel, OEE/UPH/MTBF/MTTR, Pareto, cycle time, trend; 3 chart.
+- Knowledge Base: CRUD + attach + search theo text/tag/category + liên kết machine/device.
+- OEE unit test với giá trị tính tay (A×P×Q).
+
 ## M07 — Integration & Release (2026-12-18)
 
 ### Kết quả

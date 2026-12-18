@@ -431,3 +431,76 @@ class ChecklistItemRepository(BaseRepository[entities.ChecklistItem]):
             .group_by(models.ChecklistItemModel.status)
         )
         return {status: count for status, count in self.session.execute(query).all()}
+
+
+class ProductionRecordRepository(BaseRepository[entities.ProductionRecord]):
+    model = models.ProductionRecordModel
+    entity = entities.ProductionRecord
+
+    def list_for_machine(
+        self,
+        machine_id: int | None = None,
+        date_from: str = "",
+        date_to: str = "",
+    ) -> list[entities.ProductionRecord]:
+        query = self._active()
+        if machine_id is not None:
+            query = query.where(models.ProductionRecordModel.machine_id == machine_id)
+        if date_from:
+            query = query.where(models.ProductionRecordModel.record_date >= date_from)
+        if date_to:
+            query = query.where(models.ProductionRecordModel.record_date <= date_to)
+        rows = self.session.scalars(query.order_by(models.ProductionRecordModel.record_date)).all()
+        return [self._to_entity(row) for row in rows]
+
+
+class DowntimeEventRepository(BaseRepository[entities.DowntimeEvent]):
+    model = models.DowntimeEventModel
+    entity = entities.DowntimeEvent
+
+    def list_for_machine(
+        self,
+        machine_id: int | None = None,
+        date_from: str = "",
+        date_to: str = "",
+    ) -> list[entities.DowntimeEvent]:
+        query = self._active()
+        if machine_id is not None:
+            query = query.where(models.DowntimeEventModel.machine_id == machine_id)
+        if date_from:
+            query = query.where(models.DowntimeEventModel.record_date >= date_from)
+        if date_to:
+            query = query.where(models.DowntimeEventModel.record_date <= date_to)
+        rows = self.session.scalars(query.order_by(models.DowntimeEventModel.record_date)).all()
+        return [self._to_entity(row) for row in rows]
+
+
+class KnowledgeDocumentRepository(BaseRepository[entities.KnowledgeDocument]):
+    model = models.KnowledgeDocumentModel
+    entity = entities.KnowledgeDocument
+
+    def search(
+        self,
+        text: str = "",
+        category: str = "",
+        machine_id: int | None = None,
+        device_id: int | None = None,
+    ) -> list[entities.KnowledgeDocument]:
+        """Search documents by text (title/tags/description), category and links."""
+        query = self._active()
+        if text:
+            escaped = text.strip().replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+            pattern = f"%{escaped}%"
+            query = query.where(
+                models.KnowledgeDocumentModel.title.ilike(pattern, escape="\\")
+                | models.KnowledgeDocumentModel.tags.ilike(pattern, escape="\\")
+                | models.KnowledgeDocumentModel.description.ilike(pattern, escape="\\")
+            )
+        if category:
+            query = query.where(models.KnowledgeDocumentModel.category == category)
+        if machine_id is not None:
+            query = query.where(models.KnowledgeDocumentModel.machine_id == machine_id)
+        if device_id is not None:
+            query = query.where(models.KnowledgeDocumentModel.device_id == device_id)
+        rows = self.session.scalars(query.order_by(models.KnowledgeDocumentModel.id.desc())).all()
+        return [self._to_entity(row) for row in rows]

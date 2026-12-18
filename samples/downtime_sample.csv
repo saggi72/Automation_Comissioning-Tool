@@ -1,0 +1,13 @@
+Date,Reason,Duration Minutes
+2026-12-01,Material shortage,45
+2026-12-01,Sensor fault,15
+2026-12-02,Changeover,30
+2026-12-03,Material shortage,50
+2026-12-03,Mechanical jam,30
+2026-12-04,Changeover,20
+2026-12-05,Sensor fault,25
+2026-12-05,Mechanical jam,15
+2026-12-08,Changeover,10
+2026-12-09,Material shortage,35
+2026-12-09,Mechanical jam,15
+2026-12-10,Changeover,25

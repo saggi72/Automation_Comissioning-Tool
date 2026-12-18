@@ -239,3 +239,43 @@ class ChecklistItem:
     tested_at: datetime | None = None
     created_at: datetime | None = None
     updated_at: datetime | None = None
+
+
+@dataclass
+class ProductionRecord:
+    id: int | None = None
+    machine_id: int | None = None
+    record_date: str = ""  # ISO date, e.g. 2026-12-01
+    planned_minutes: float = 0.0
+    run_minutes: float = 0.0
+    downtime_minutes: float = 0.0
+    units_produced: int = 0
+    good_units: int = 0
+    ideal_cycle_time_s: float = 0.0
+    created_at: datetime | None = None
+    updated_at: datetime | None = None
+
+
+@dataclass
+class DowntimeEvent:
+    id: int | None = None
+    machine_id: int | None = None
+    record_date: str = ""  # ISO date
+    reason: str = ""
+    duration_minutes: float = 0.0
+    created_at: datetime | None = None
+    updated_at: datetime | None = None
+
+
+@dataclass
+class KnowledgeDocument:
+    id: int | None = None
+    title: str = ""
+    category: str = "Other"
+    tags: str = ""  # comma-separated
+    description: str = ""
+    file_path: str = ""
+    machine_id: int | None = None
+    device_id: int | None = None
+    created_at: datetime | None = None
+    updated_at: datetime | None = None
