@@ -306,3 +306,10 @@ def test_record_test_preserves_actual_state_when_value_empty(io_service, station
     refreshed = io_service.get_point(point.id)
     assert refreshed.test_status == IoTestStatus.WARNING.value
     assert refreshed.actual_state == "ON"
+
+
+def test_import_rejects_oversized_file(io_service, station, tmp_path, monkeypatch):
+    io_service.MAX_IMPORT_BYTES = 10
+    path = _write_csv(tmp_path, SAMPLE_CSV)
+    with pytest.raises(ValidationError):
+        io_service.import_io_list(station.id, path)

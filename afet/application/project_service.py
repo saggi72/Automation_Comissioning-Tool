@@ -37,7 +37,8 @@ class ProjectService:
 
     # -- helpers ---------------------------------------------------------
     def _audit_write(self, action: str, entity_type: str, entity_id: int | None, details: str) -> None:
-        self._audit.info("%s %s id=%s %s", action, entity_type, entity_id, details)
+        safe = str(details).replace("\r", "\\r").replace("\n", "\\n")
+        self._audit.info("%s %s id=%s %s", action, entity_type, entity_id, safe)
 
     def _create(self, repository_cls, entity, entity_type: str):
         with self._session_factory() as session:

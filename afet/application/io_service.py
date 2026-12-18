@@ -87,9 +87,12 @@ class IoService:
         self._audit = audit_logger
 
     def _audit_write(self, action: str, entity_type: str, entity_id: int | None, details: str) -> None:
-        self._audit.info("%s %s id=%s %s", action, entity_type, entity_id, details)
+        safe = str(details).replace("\r", "\\r").replace("\n", "\\n")
+        self._audit.info("%s %s id=%s %s", action, entity_type, entity_id, safe)
 
     # -- import ----------------------------------------------------------
+    MAX_IMPORT_BYTES = 50 * 1024 * 1024  # 50 MB hardening cap for imported lists
+
     def import_io_list(self, station_id: int, file_path: Path | str) -> ImportResult:
         """Import an I/O list from CSV or Excel into a station.
 
@@ -99,6 +102,10 @@ class IoService:
         (test status, actual state, comment) is always preserved.
         """
         file_path = Path(file_path)
+        if file_path.is_file() and file_path.stat().st_size > self.MAX_IMPORT_BYTES:
+            raise ValidationError(
+                [f"File too large: {file_path.name} exceeds the {self.MAX_IMPORT_BYTES // (1024 * 1024)} MB import limit"]
+            )
         rows, present = self._read_rows(file_path)
         if "tag" not in present:
             raise ValidationError(["Missing required column: Tag"])

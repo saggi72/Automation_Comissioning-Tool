@@ -5,6 +5,7 @@ from __future__ import annotations
 import pytest
 
 from afet.application.io_service import IoService
+from afet.application.project_service import ProjectService
 from afet.domain.entities import Device, DeviceDocument
 from afet.domain.validation import ValidationError
 
@@ -156,3 +157,23 @@ def test_delete_writes_audit_entry(service):
     service.delete_project(project.id)
     logs = service.recent_audit_logs()
     assert any(log.action == "DELETE" and log.entity_type == "Project" for log in logs)
+
+
+def test_audit_log_sanitizes_newlines_in_names(session_factory, tmp_path):
+    """A name containing CR/LF must not forge extra audit log lines."""
+    import logging
+
+    log_file = tmp_path / "audit_injection.log"
+    handler = logging.FileHandler(log_file, encoding="utf-8")
+    logger = logging.getLogger(f"afet.audit.injection.{id(tmp_path)}")
+    logger.setLevel(logging.INFO)
+    logger.addHandler(handler)
+    logger.propagate = False
+    service = ProjectService(session_factory, logger)
+    service.create_project("Evil\n2026-12-18 | INFO | FORGED ENTRY")
+    handler.flush()
+    content = log_file.read_text(encoding="utf-8")
+    handler.close()
+    logger.removeHandler(handler)
+    assert len(content.splitlines()) == 1
+    assert "\\n" in content
