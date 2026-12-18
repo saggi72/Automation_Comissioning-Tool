@@ -1,0 +1,288 @@
+# AFET — Test Report
+
+## M07 — Integration & Release (2026-12-18)
+
+### Kết quả
+
+| Loại test | Số lượng | Kết quả |
+|---|---|---|
+| Unit tests | 87 | PASS |
+| Integration tests | 126 | PASS |
+| UI smoke tests (pytest-qt, offscreen) | 21 | PASS |
+| **Tổng** | **234** | **PASS** |
+
+### Lệnh đã chạy
+
+```bash
+python -m pytest tests/ -q
+# 234 passed
+
+python scripts/make_icon.py
+# Created assets/afet.ico, assets/afet.png
+
+pyinstaller --noconfirm --clean afet.spec
+# Build complete! dist/AFET/AFET.exe (12.4 MB exe, 125 MB folder)
+```
+
+### Kiểm tra bản build
+
+- `dist/AFET/AFET.exe` khởi chạy với `AFET_DATA_DIR` tạm: process chạy ổn định (EXE_RUNNING_OK).
+- Migrations 0001→0006 áp dụng đầy đủ trên DB mới trong bản build.
+- Main window hiển thị, log ghi đúng.
+- Version resource: FileVersion 1.0.0, ProductVersion 1.0.0, FileDescription "Automation Field Engineer Toolkit".
+
+### Sau review độc lập — các fix đã áp dụng
+
+- **Important:** `requirements.txt` bổ sung `pillow` + `pyinstaller` (build tái lập từ môi trường sạch); `build.ps1` kiểm tra exit code bước icon + xác minh output.
+- **Minor:** version resource cho exe (`scripts/version_info.txt`); USER_GUIDE sửa 4 mô tả không khớp code; `import math` chuyển lên đầu module.
+- Build lại thành công sau fix; exe mới chạy ổn định, version info hiển thị đúng.
+
+### Phạm vi M07
+
+- Version 1.0.0; icon sinh tự động; PyInstaller spec one-folder + build script.
+- User guide (14 khu vực UI), release checklist, README cập nhật.
+- Code signing / installer MSI: NOT_APPLICABLE (bước tương lai).
+
+## M06 — FAT/SAT & Report (2026-12-18)
+
+### Kết quả
+
+| Loại test | Số lượng | Kết quả |
+|---|---|---|
+| Unit tests (electrical, motion, validation, config, logging, network) | 87 | PASS |
+| Integration tests (checklist, report, backup, troubleshooting, repositories, project/I/O/network) | 126 | PASS |
+| UI smoke tests (pytest-qt, offscreen) | 21 | PASS |
+| **Tổng** | **234** | **PASS** |
+
+### Lệnh đã chạy
+
+```bash
+python -m pytest tests/ -q
+# 234 passed
+```
+
+### Kiểm tra khởi chạy ứng dụng
+
+- Chạy offscreen với `AFET_DATA_DIR` tạm: exit code 0.
+- Migration `0006_checklists` áp dụng thành công trên DB mới.
+- Checklist + Reports pages hiển thị và điều hướng được.
+
+### Phạm vi M06
+
+- Checklist: 6 templates chuẩn, evidence rule (PASS cần evidence nếu item yêu cầu), WAIVED cần comment, sign-off chỉ khi mọi item đã có kết quả.
+- Report Generator: 8 loại báo cáo từ dữ liệu thật; HTML/CSV/Excel/PDF; failed/warning items liệt kê riêng; audit log.
+- UI: Checklist page + Reports page (preview + export).
+
+### Ghi chú
+
+- reportlab cài thành công; PDF test kiểm tra magic bytes %PDF.
+- Production Analyzer giữ placeholder (chưa có nguồn dữ liệu sản xuất).
+
+## M05 — Electrical & Motion Utilities (2026-12-18)
+
+### Kết quả
+
+| Loại test | Số lượng | Kết quả |
+|---|---|---|
+| Unit tests (electrical calcs, motion calcs, validation, config, logging, network) | 87 | PASS |
+| Integration tests (backup, troubleshooting, repositories, project/I/O/network) | 88 | PASS |
+| UI smoke tests (pytest-qt, offscreen) | 17 | PASS |
+| **Tổng** | **192** | **PASS** |
+
+### Lệnh đã chạy
+
+```bash
+python -m pytest tests/ -q
+# 192 passed
+```
+
+### Kiểm tra khởi chạy ứng dụng
+
+- Chạy offscreen với `AFET_DATA_DIR` tạm: exit code 0 (trước và sau khi sửa review).
+- Electrical + Motion pages hiển thị và điều hướng được.
+- Ohm's Law tính qua UI: V=24, R=100 → 0.24 A.
+- Motion profile tính qua UI: 100 mm / 100 mm/s / 500 mm/s² → total 1.2 s.
+
+### Phạm vi M05
+
+- 11 phép tính điện + 9 phép tính motion, mỗi phép tính có input/unit/formula/result/note/validation/warning.
+- Warning khi vượt giới hạn: voltage drop > 5%, 4–20 mA ngoài range, margin < 20%, profile triangular.
+- Fuse selection reference-only với warning bắt buộc.
+- Motion profile visualization (trapezoidal/triangular) vẽ bằng QPainter.
+- NPN/PNP & sensor wiring reference tab.
+
+### Sau review độc lập — các fix đã áp dụng
+
+- **Important:** fuse reference cho load > 420 A không còn tự mâu thuẫn (warning riêng, không claim 1.5×); MotionProfileChart guard `peak_velocity <= 0` chống crash paint path.
+- **Minor:** validate phases (1/3); electronic gear ratio không render "1/0"; formula 4–20 mA / 0–10 V hiển thị đúng công thức engineering; `negative_input_errors` dùng chung trong domain; merge QtCore imports; regression tests (fuse lớn, chart grab trapezoidal/triangular/degenerate, combo inputs, Al/3-phase).
+
+### Ghi chú
+
+- Unit test dùng giá trị tính tay cho từng công thức; reviewer xác nhận toàn bộ 20 công thức đúng.
+- Không gửi lệnh tới servo/PLC thật (NOT_APPLICABLE).
+
+## M04 — Backup & Troubleshooting (2026-12-18)
+
+### Kết quả
+
+| Loại test | Số lượng | Kết quả |
+|---|---|---|
+| Unit tests (validation, config, logging, network) | 34 | PASS |
+| Integration tests (backup service, troubleshooting service, repositories, project/I/O/network) | 88 | PASS |
+| UI smoke tests (pytest-qt, offscreen) | 12 | PASS |
+| **Tổng** | **134** | **PASS** |
+
+### Lệnh đã chạy
+
+```bash
+python -m pytest tests/ -q
+# 134 passed
+```
+
+### Kiểm tra khởi chạy ứng dụng
+
+- Chạy offscreen với `AFET_DATA_DIR` tạm: exit code 0.
+- Migration `0004_backup_troubleshooting` + `0005_backup_version_unique` áp dụng thành công trên DB mới.
+- Backup + Troubleshooting pages hiển thị và điều hướng được.
+- `backups/` storage directory được tạo.
+
+### Phạm vi M04
+
+- Backup: create, import version (copy + SHA-256 streaming), version history (kèm timestamp), verify (PASS/FAIL/MISSING), compare (hash/size/text diff), restore checklist thủ công.
+- Alarm KB: CRUD đầy đủ trường theo spec, search text, filter machine/device/severity, troubleshooting records, export CSV.
+- Audit log cho mọi thao tác ghi; soft delete cascade.
+
+### Sau review độc lập — các fix đã áp dụng
+
+- **Critical:** nút Verify/Compare/Restore Checklist bật đúng khi chọn version (`itemSelectionChanged` connection) + regression test.
+- **Important:** HTML escape cho alarm detail panel; thêm cột Created vào version history; `update_alarm` kiểm tra FK như create; sanitize audit log chống CR/LF injection; export record counts dùng 1 query GROUP BY; migration 0005 unique index `(backup_id, version_number)` chống race.
+- **Minor:** compare báo "file missing" rõ ràng; diff truncation có marker; orphan file cleanup khi import fail; `_create_backup` gọi `get_entity()` 1 lần; export emit `data_changed`; bỏ unused imports; tooltip full SHA-256.
+
+### Ghi chú
+
+- Baseline read-only: không tự động restore hoặc download xuống máy thật.
+- Text diff giới hạn 2000 dòng đọc / 500 dòng hiển thị.
+
+## M03 — Network Diagnostic (2026-12-18)
+
+### Kết quả
+
+| Loại test | Số lượng | Kết quả |
+|---|---|---|
+| Unit tests (network domain, ping parser, host validation, registry, logging) | 34 | PASS |
+| Integration tests (network service, repositories, project/I/O service) | 57 | PASS |
+| UI smoke tests (pytest-qt, offscreen) | 8 | PASS |
+| **Tổng** | **99** | **PASS** |
+
+### Lệnh đã chạy
+
+```bash
+python -m pytest tests/ -q
+# 99 passed
+```
+
+### Kiểm tra khởi chạy ứng dụng
+
+- Chạy offscreen với `AFET_DATA_DIR` tạm: exit code 0.
+- `comm.log` được tạo và ghi log chẩn đoán.
+- Network page hiển thị interfaces thật và adapter table.
+- Đóng cửa sổ khi ping series đang chạy: exit code 0 (không crash).
+
+### Phạm vi M03
+
+- Interfaces: tên, up/down, IPv4, netmask, MAC, speed (psutil).
+- Ping: đơn + series (sent/received/loss/min/avg/max), QThread worker interruptible.
+- TCP port check: open/closed + response time.
+- Protocol adapter registry: khai báo NOT_AVAILABLE trung thực.
+- Host validation chống command injection; không shell=True.
+- Communication log `comm.log` với sanitize chống log injection.
+
+### Sau review độc lập — các fix đã áp dụng
+
+- **Critical:** PingWorker interruptible (`should_stop` giữa các lần ping) + `shutdown()` khi đóng cửa sổ — không còn abort khi đóng lúc ping đang chạy (đã kiểm chứng exit code 0).
+- **Important:** thêm `psutil>=5.9` vào requirements; sanitize log injection (`\r`/`\n` escape) trong comm.log.
+- **Minor:** `errors="replace"` + regex RTT fallback đa ngôn ngữ; validate timeout dương; netmask alignment; hiển thị "n/a" khi thiếu RTT; `deleteLater` cho worker; `refresh()` khi navigate; psutil exception fallback; ping stderr trong error; registry từ chối duplicate; clamp timeout; regression tests (aggregation deterministic, interruption, log injection, IPv6, duplicate registration).
+
+### Ghi chú
+
+- Test ping chỉ assert không exception (phụ thuộc môi trường mạng), không assert success.
+- Port check test dùng socket thật trên localhost.
+
+## M02 — I/O Commissioning Manager (2026-12-18)
+
+### Kết quả
+
+| Loại test | Số lượng | Kết quả |
+|---|---|---|
+| Unit tests (validation I/O, config, logging) | 20 | PASS |
+| Integration tests (repositories, project service, I/O service) | 45 | PASS |
+| UI smoke tests (pytest-qt, offscreen) | 7 | PASS |
+| **Tổng** | **72** | **PASS** |
+
+### Lệnh đã chạy
+
+```bash
+python -m pytest tests/ -q
+# 72 passed
+```
+
+### Kiểm tra khởi chạy ứng dụng
+
+- Chạy offscreen với `AFET_DATA_DIR` tạm: exit code 0 (trước và sau khi sửa review).
+- Migration `0002_io_commissioning` + `0003_io_tag_unique` áp dụng thành công trên DB mới.
+- Commissioning page hiển thị và điều hướng được.
+
+### Phạm vi M02
+
+- Import CSV/Excel (lỗi từng dòng được báo cáo, không abort).
+- Re-import cập nhật point theo tag; chỉ ghi đè cột có trong file; giữ test status/actual state/comment.
+- Record test: status chuẩn, actual value, tested by, comment, evidence.
+- Filter: station, type, module, status, text search.
+- Export CSV/Excel kèm kết quả test gần nhất (1 query, sanitize formula injection).
+- Audit log: IMPORT/TEST/EXPORT/DELETE.
+
+### Sau review độc lập — các fix đã áp dụng
+
+- **Important:** cascade delete I/O points + test results khi xóa station/device (regression test); sanitize CSV/Excel formula injection (`=`, `+`, `@`, `-` không phải số); export dùng 1 query `latest_for_points` thay vì N+1; unique partial index `(station_id, tag)` cho active rows (migration 0003) + duplicate tag trong file là row error; re-import chỉ ghi đè cột có trong file (giữ comment/test state).
+- **Minor:** header validation (thiếu cột Tag → lỗi rõ ràng); skip blank rows; wrap UnicodeDecodeError; Excel numeric cells chuẩn hóa (3 thay vì 3.0); workbook close trong finally; summary dùng GROUP BY; modules dùng DISTINCT; device ref scope theo station + unknown ref là row error; record_test giữ actual_state khi actual_value rỗng; UI thêm cột Device/Unit; nút export đổi tên "Export All…".
+
+### Ghi chú
+
+- Baseline read-only: không kích hoạt output trên máy thật (NOT_APPLICABLE).
+- openpyxl cài thành công; Excel import/export có test roundtrip.
+- Migration 0003 tạo unique index; nếu DB dev cũ có tag trùng trong cùng station, migration sẽ fail — xóa DB dev hoặc dọn dữ liệu trùng trước khi nâng cấp.
+
+## M01 — Foundation & Project/Machine Manager (2026-12-17)
+
+### Kết quả
+
+| Loại test | Số lượng | Kết quả |
+|---|---|---|
+| Unit tests (validation, config, logging) | 17 | PASS |
+| Integration tests (repositories, service) | 19 | PASS |
+| UI smoke tests (pytest-qt, offscreen) | 5 | PASS |
+| **Tổng** | **41** | **PASS** |
+
+### Lệnh đã chạy
+
+```bash
+python -m pytest tests/ -v
+# 41 passed
+```
+
+### Kiểm tra khởi chạy ứng dụng
+
+- Chạy offscreen với `AFET_DATA_DIR` tạm: exit code 0 (chạy 2 lần, trước và sau khi sửa review).
+- Alembic migration `0001_initial` áp dụng thành công.
+- Database `afet.db` và log files (`app.log`, `error.log`, `audit.log`) được tạo.
+
+### Sau review độc lập — các fix đã áp dụng
+
+- **Critical:** soft delete cascade (Project → Plant → Line → Machine → Station → Device + documents/maintenance) + regression tests.
+- **Important:** Devices page bắt mọi exception (không crash app); UI tài liệu & lịch sử bảo trì cho thiết bị (tab Documents + Maintenance History, copy file vào documents dir); `create_*` kiểm tra parent tồn tại (ValidationError thay vì IntegrityError).
+- **Minor:** strip whitespace khi update; escape LIKE wildcards; `count()` dùng SQL COUNT; `soft_delete` cập nhật `updated_at`; audit logger reconfig theo thư mục; log handler được gỡ trong `closeEvent`; dialog giữ giá trị type/protocol ngoài enum; bỏ QAction thừa; README cập nhật M01.
+
+### Ghi chú
+
+- PyQt6-Charts không cài được do proxy mạng chặn (403 MediaTypeBlocked) → đã chuyển sang chart tự vẽ bằng QPainter (không phụ thuộc thư viện ngoài).
+- Hardware adapters: NOT_AVAILABLE — chưa có adapter thiết bị thật nào được triển khai (đúng baseline read-only).

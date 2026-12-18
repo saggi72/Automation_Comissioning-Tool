@@ -1,0 +1,203 @@
+# AFET — Project Status & Baseline Report
+
+- **Ngày audit:** 2026-12-17
+- **Milestone:** M00 — Repository Audit & Foundation
+- **Người thực hiện:** AI Coding Agent (VitaCode)
+
+## 1. Tổng quan repository
+
+| Hạng mục | Trạng thái | Ghi chú |
+|---|---|---|
+| Repository | `C:\Users\sangnm5\PycharmProjects\MasterTool` | Git repo, branch `master`, **chưa có commit nào** |
+| Source code | Chỉ có `main.py` mẫu của PyCharm | Không có logic ứng dụng |
+| README | Không có | Đã tạo trong M00 |
+| Tài liệu | Không có | Đã tạo baseline trong M00 |
+| Database | Không có | |
+| Tests | Không có | |
+| CI/CD | Không có | |
+| `.gitignore` | Không có | `.idea/` đang được stage vào git index |
+| Dependencies | Chưa cài đặt | `.venv` chỉ có pip 23.2.1 |
+
+## 2. Môi trường
+
+| Hạng mục | Giá trị |
+|---|---|
+| OS | Windows (win32) |
+| Python | 3.12.3 (`.venv`) |
+| pip | 23.2.1 |
+| Kết nối PyPI | OK (đã kiểm tra `pip index versions PyQt6`) |
+| PyQt6 | Chưa cài đặt (PyPI mới nhất: 6.12.1) |
+
+## 3. Baseline test
+
+| Loại test | Kết quả | Ghi chú |
+|---|---|---|
+| Unit test | NOT_APPLICABLE | Không có test nào |
+| Integration test | NOT_APPLICABLE | Không có test nào |
+| Chạy ứng dụng | PASS (một phần) | `main.py` chỉ in `Hi, PyCharm`; không có chức năng |
+
+## 4. Gap analysis
+
+| Module | Current Status | Missing Features | Priority | Risk |
+|---|---|---|---|---|
+| M01 Project & Machine Manager | NOT_IMPLEMENTED | Toàn bộ | P0 | Thấp — nền tảng |
+| M02 I/O Commissioning | NOT_IMPLEMENTED | Toàn bộ | P1 | Trung bình |
+| M03 Network Diagnostic | NOT_IMPLEMENTED | Toàn bộ | P1 | Cao — phụ thuộc phần cứng/mạng thật |
+| M04 Device Inventory & Config | NOT_IMPLEMENTED | Toàn bộ | P1 | Trung bình |
+| M05 Backup & Version | NOT_IMPLEMENTED | Toàn bộ | P2 | Trung bình |
+| M06 Alarm & Troubleshooting | NOT_IMPLEMENTED | Toàn bộ | P2 | Thấp |
+| M07 Electrical Utilities | NOT_IMPLEMENTED | Toàn bộ | P2 | Thấp — thuần tính toán |
+| M08 Motion Utilities | NOT_IMPLEMENTED | Toàn bộ | P2 | Thấp — thuần tính toán |
+| M09 Production Analyzer | NOT_IMPLEMENTED | Toàn bộ | P3 | Trung bình |
+| M10 FAT/SAT Checklist | NOT_IMPLEMENTED | Toàn bộ | P2 | Thấp |
+| M11 Report Generator | NOT_IMPLEMENTED | Toàn bộ | P3 | Trung bình |
+| M12 Document & Knowledge | NOT_IMPLEMENTED | Toàn bộ | P3 | Thấp |
+
+## 5. Kết luận
+
+Repository là project khởi tạo trống. Toàn bộ AFET được xây dựng từ đầu theo `docs/ARCHITECTURE.md` và `docs/ROADMAP.md`. Milestone đầu tiên: **M01 — Foundation & Project/Machine Manager**.
+
+---
+
+# Cập nhật M01 — Foundation & Project/Machine Manager (2026-12-17)
+
+## Trạng thái: IMPLEMENTED — chờ review
+
+| Hạng mục | Trạng thái | Ghi chú |
+|---|---|---|
+| Project skeleton | PASS | `afet/` theo kiến trúc layered |
+| Database + migration | PASS | Alembic `0001_initial`, 9 bảng |
+| Repositories | PASS | CRUD, soft delete, search |
+| Application services | PASS | `ProjectService` + audit log |
+| Logging | PASS | `app.log`, `error.log`, `audit.log`, rotation |
+| UI shell | PASS | 14 khu vực nav, explorer, dashboard, log viewer |
+| M01 CRUD UI | PASS | 6 entity, dialogs, xác nhận xóa |
+| Dashboard | PASS | Số liệu thật từ DB, empty state |
+| Tests | PASS | 34/34 (unit + integration + UI smoke) |
+| Hardware adapters | NOT_AVAILABLE | Baseline read-only |
+
+## Gap analysis cập nhật
+
+| Module | Current Status | Missing Features | Priority | Risk |
+|---|---|---|---|---|
+| M01 Project & Machine Manager | COMPLETE (chờ review) | — | — | — |
+| M02 I/O Commissioning | COMPLETE (chờ review) | — | — | — |
+| M03 Network Diagnostic | NOT_IMPLEMENTED | Toàn bộ | P1 | Cao — phụ thuộc phần cứng/mạng thật |
+| M04 Backup & Troubleshooting | NOT_IMPLEMENTED | Toàn bộ | P2 | Trung bình |
+| M05 Electrical & Motion | NOT_IMPLEMENTED | Toàn bộ | P2 | Thấp — thuần tính toán |
+| M06 FAT/SAT & Report | NOT_IMPLEMENTED | Toàn bộ | P2 | Thấp |
+| M07 Integration & Release | NOT_IMPLEMENTED | Toàn bộ | P3 | Trung bình |
+
+---
+
+# Cập nhật M03 — Network Diagnostic (2026-12-18)
+
+## Trạng thái: IMPLEMENTED — chờ review
+
+| Hạng mục | Trạng thái | Ghi chú |
+|---|---|---|
+| Domain network | PASS | PingResult, PingSeriesResult, PortCheckResult, NetworkInterfaceInfo |
+| Adapter foundation | PASS | ProtocolAdapter ABC + AdapterRegistry, capability khai báo trung thực |
+| Interfaces | PASS | psutil (fallback stdlib), up/down, IPv4, netmask, MAC, speed |
+| Ping | PASS | Đơn + series, QThread worker, parser RTT đa ngôn ngữ |
+| TCP port check | PASS | Socket thật, open/closed + response time |
+| Host validation | PASS | Chống command injection, không shell=True |
+| Communication log | PASS | `comm.log` với rotation |
+| UI Network | PASS | 4 tab: Interfaces, Ping, Port Check, Protocol Adapters |
+| Tests | PASS | 99/99 (unit + integration + UI smoke) |
+| Protocol adapters thực thi | NOT_AVAILABLE | Modbus/OPC UA/MQTT khai báo NOT_AVAILABLE — đúng baseline |
+
+---
+
+# Cập nhật M07 — Integration & Release (2026-12-18)
+
+## Trạng thái: IMPLEMENTED — chờ review
+
+| Hạng mục | Trạng thái | Ghi chú |
+|---|---|---|
+| Version | PASS | 1.0.0 baseline |
+| Icon | PASS | `scripts/make_icon.py` → `assets/afet.ico` |
+| PyInstaller spec | PASS | `afet.spec` one-folder + migrations data |
+| Build script | PASS | `scripts/build.ps1` (icon → test → build) |
+| User guide | PASS | `docs/USER_GUIDE.md` — 14 khu vực UI |
+| Release checklist | PASS | `docs/RELEASE_CHECKLIST.md` |
+| README | PASS | install/run/build/test |
+| Build dist/AFET/AFET.exe | PASS | 12.4 MB exe, 125 MB folder; chạy ổn định, migrations OK |
+| Code signing / installer | NOT_APPLICABLE | Bước tương lai trong release checklist |
+
+---
+
+# Cập nhật M06 — FAT/SAT & Report (2026-12-18)
+
+## Trạng thái: IMPLEMENTED — chờ review
+
+| Hạng mục | Trạng thái | Ghi chú |
+|---|---|---|
+| Domain checklist | PASS | ChecklistType, ChecklistStatus, ChecklistItemStatus, 2 entities, validation |
+| Database + migration | PASS | Alembic `0006_checklists`, 2 bảng mới |
+| Templates | PASS | 6 loại: FAT/SAT/Commissioning/Electrical/Network/Safety |
+| Evidence rule | PASS | PASS cần evidence nếu item yêu cầu; WAIVED cần comment |
+| Sign-off | PASS | Chỉ khi mọi item đã có kết quả; ghi tên + timestamp |
+| Report Generator | PASS | 8 loại báo cáo từ dữ liệu thật |
+| Export formats | PASS | HTML/CSV/Excel/PDF (reportlab) |
+| UI Checklist + Reports | PASS | 2 page đầy đủ + dialogs |
+| Tests | PASS | 234/234 (unit + integration + UI smoke) |
+| Production Analyzer | NOT_IMPLEMENTED | Chưa có nguồn dữ liệu sản xuất — giữ placeholder |
+
+---
+
+# Cập nhật M05 — Electrical & Motion Utilities (2026-12-18)
+
+## Trạng thái: IMPLEMENTED — chờ review
+
+| Hạng mục | Trạng thái | Ghi chú |
+|---|---|---|
+| Domain calculations | PASS | CalcResult, CalcInput, CalcDef |
+| Electrical calcs | PASS | 11 phép tính, formula/note/validation/warning |
+| Motion calcs | PASS | 9 phép tính + MotionProfile |
+| Motion profile visualization | PASS | Trapezoidal/triangular, QPainter |
+| UI Electrical | PASS | CalculatorPanel + NPN/PNP & wiring reference tab |
+| UI Motion | PASS | CalculatorPanel + profile chart |
+| Fuse reference | PASS | Reference-only, warning bắt buộc |
+| Tests | PASS | 192/192 (unit + integration + UI smoke) |
+| Servo/PLC commands | NOT_APPLICABLE | Không gửi lệnh tới phần cứng thật |
+
+---
+
+# Cập nhật M04 — Backup & Troubleshooting (2026-12-18)
+
+## Trạng thái: IMPLEMENTED — chờ review
+
+| Hạng mục | Trạng thái | Ghi chú |
+|---|---|---|
+| Domain backup/alarm | PASS | BackupCategory, AlarmSeverity, 4 entities, validation |
+| Database + migration | PASS | Alembic `0004_backup_troubleshooting`, 4 bảng mới |
+| Backup import | PASS | Copy vào storage, SHA-256 streaming, version number tăng dần |
+| Verify | PASS | Re-hash, PASS/FAIL/MISSING rõ ràng |
+| Compare | PASS | Hash + size + text diff (giới hạn 2000 dòng) |
+| Restore checklist | PASS | Thủ công — không tự động restore |
+| Alarm KB | PASS | CRUD đầy đủ trường, search, filter machine/device/severity |
+| Troubleshooting records | PASS | Lịch sử theo alarm |
+| Export CSV | PASS | Sanitize formula injection |
+| UI Backup + Troubleshooting | PASS | 2 page đầy đủ + dialogs |
+| Tests | PASS | 134/134 (unit + integration + UI smoke) |
+| Auto-restore / device download | NOT_APPLICABLE | Baseline read-only |
+
+---
+
+# Cập nhật M02 — I/O Commissioning Manager (2026-12-18)
+
+## Trạng thái: IMPLEMENTED — chờ review
+
+| Hạng mục | Trạng thái | Ghi chú |
+|---|---|---|
+| Domain I/O | PASS | IoType, IoTestStatus, IoPoint, IoTestResult, validation |
+| Database + migration | PASS | Alembic `0002_io_commissioning`, 2 bảng mới |
+| Import CSV/Excel | PASS | Lỗi từng dòng không abort; re-import cập nhật, giữ test status |
+| Test records | PASS | Status chuẩn, actual value, tested by, comment, evidence |
+| Filters | PASS | Station, type, module, status, text search |
+| Export CSV/Excel | PASS | Kèm kết quả test gần nhất |
+| UI Commissioning | PASS | Station selector, import/export, bảng + màu status, summary |
+| Audit log | PASS | IMPORT/TEST/EXPORT/DELETE |
+| Tests | PASS | 72/72 (unit + integration + UI smoke) |
+| Hardware control | NOT_APPLICABLE | Baseline read-only — không kích hoạt output |

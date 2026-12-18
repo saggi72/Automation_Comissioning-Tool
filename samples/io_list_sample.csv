@@ -1,0 +1,10 @@
+Tag,Description,Type,PLC Address,Terminal,Module,Channel,Device,Expected State,Unit,Range Min,Range Max,Comment
+DI-001,Start button,DI,%I0.0,X1-1,DI16-1,0,PLC-100,ON,,,,
+DI-002,Stop button,DI,%I0.1,X1-2,DI16-1,1,PLC-100,OFF,,,,
+DI-003,Part present sensor,DI,%I0.2,X1-3,DI16-1,2,PLC-100,ON,,,,
+DO-001,Conveyor motor,DO,%Q0.0,X2-1,DO16-1,0,PLC-100,ON,,,,
+DO-002,Tower lamp green,DO,%Q0.1,X2-2,DO16-1,1,PLC-100,ON,,,,
+DO-003,Tower lamp red,DO,%Q0.2,X2-3,DO16-1,2,PLC-100,ON,,,,
+AI-001,Pressure transmitter,AI,%IW64,X3-1,AI8-1,0,PLC-100,4-20mA,bar,0,10,
+AI-002,Temperature sensor,AI,%IW66,X3-2,AI8-1,1,PLC-100,4-20mA,degC,0,150,
+AO-001,VFD speed reference,AO,%QW64,X4-1,AO8-1,0,PLC-100,0-10V,Hz,0,60,
