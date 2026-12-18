@@ -53,5 +53,7 @@ Quy trình phát hành cho từng phiên bản AFET. Đánh dấu PASS/FAIL/NOT_
 | Tests | PASS | 234/234 |
 | App smoke | PASS | exit 0, offscreen |
 | Build PyInstaller | PASS | dist/AFET/AFET.exe — chạy ổn định, migrations 0001→0006 OK |
+| Commit baseline | PASS | `094a0e4` — 123 files, 15.269 dòng |
+| Tag v1.0.0 | PASS | Tag local trên master |
 | Security Review | NOT_VERIFIED | Chờ người dùng chạy /security-review |
 | Code signing | NOT_APPLICABLE | Baseline chưa ký số |

@@ -4,8 +4,8 @@ Cập nhật sau baseline v1.0.0 (M00–M07).
 
 | ID | Mô tả | Mức độ | Kế hoạch |
 |---|---|---|---|
-| TD-001 | `.idea/` đang được stage vào git index | Thấp | Gỡ khỏi index trước commit baseline |
-| TD-002 | Repository chưa có commit nào | Thấp | Commit baseline + tag v1.0.0 khi người dùng xác nhận |
+| TD-001 | ~~`.idea/` đang được stage vào git index~~ | — | **Đã giải quyết** — gỡ khỏi index, `.gitignore` chặn |
+| TD-002 | ~~Repository chưa có commit nào~~ | — | **Đã giải quyết** — baseline commit `094a0e4` + tag `v1.0.0` |
 | TD-003 | Chưa có CI/CD | Thấp | Tự động hóa test + build (GitHub Actions hoặc tương đương) |
 | TD-004 | ~~Chưa có packaging~~ | — | **Đã giải quyết (M07)** — PyInstaller one-folder, `dist/AFET/AFET.exe` |
 | TD-005 | UI chỉ tiếng Anh, chưa có i18n | Thấp | Cân nhắc khi có yêu cầu đa ngôn ngữ |
