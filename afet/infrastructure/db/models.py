@@ -2,7 +2,7 @@
 
 Conventions:
 - ``id`` integer primary key.
-- ``created_at`` / ``updated_at`` timestamps (UTC).
+- ``created_at`` / ``updated_at`` timestamps (UTC, tz-aware in the application).
 - ``deleted_at`` soft-delete marker; ``NULL`` means active.
 """
 
@@ -12,10 +12,42 @@ from datetime import datetime, timezone
 
 from sqlalchemy import Boolean, DateTime, Float, ForeignKey, Integer, String, Text
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
+from sqlalchemy.types import TypeDecorator
 
 
 def utcnow() -> datetime:
     return datetime.now(timezone.utc)
+
+
+class UTCDateTime(TypeDecorator):
+    """Store naive UTC in the database, return tz-aware UTC to the application.
+
+    SQLite has no timezone support, so values are stored as naive UTC strings.
+    This decorator normalizes on both directions:
+
+    - bind: tz-aware values are converted to UTC and stripped; naive values
+      are assumed to already be UTC (the historical storage format).
+    - result: naive values are tagged as UTC; aware values are converted to UTC.
+
+    Existing databases need no migration: the stored values were already UTC.
+    """
+
+    impl = DateTime
+    cache_ok = True
+
+    def process_bind_param(self, value: datetime | None, dialect) -> datetime | None:
+        if value is None:
+            return None
+        if value.tzinfo is None:
+            return value
+        return value.astimezone(timezone.utc).replace(tzinfo=None)
+
+    def process_result_value(self, value: datetime | None, dialect) -> datetime | None:
+        if value is None:
+            return None
+        if value.tzinfo is None:
+            return value.replace(tzinfo=timezone.utc)
+        return value.astimezone(timezone.utc)
 
 
 class Base(DeclarativeBase):
@@ -23,11 +55,11 @@ class Base(DeclarativeBase):
 
 
 class TimestampMixin:
-    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow, nullable=False)
     updated_at: Mapped[datetime] = mapped_column(
-        DateTime, default=utcnow, onupdate=utcnow, nullable=False
+        UTCDateTime, default=utcnow, onupdate=utcnow, nullable=False
     )
-    deleted_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True, default=None)
+    deleted_at: Mapped[datetime | None] = mapped_column(UTCDateTime, nullable=True, default=None)
 
 
 class ProjectModel(TimestampMixin, Base):
@@ -204,7 +236,7 @@ class IoTestResultModel(TimestampMixin, Base):
     comment: Mapped[str] = mapped_column(Text, default="", nullable=False)
     evidence_path: Mapped[str] = mapped_column(String(1000), default="", nullable=False)
     tested_by: Mapped[str] = mapped_column(String(200), default="", nullable=False)
-    tested_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    tested_at: Mapped[datetime | None] = mapped_column(UTCDateTime, nullable=True)
 
     io_point: Mapped[IoPointModel] = relationship(back_populates="test_results")
 
@@ -277,8 +309,8 @@ class TroubleshootingRecordModel(TimestampMixin, Base):
     alarm_id: Mapped[int] = mapped_column(
         ForeignKey("alarms.id", ondelete="CASCADE"), nullable=False, index=True
     )
-    occurred_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
-    resolved_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    occurred_at: Mapped[datetime | None] = mapped_column(UTCDateTime, nullable=True)
+    resolved_at: Mapped[datetime | None] = mapped_column(UTCDateTime, nullable=True)
     notes: Mapped[str] = mapped_column(Text, default="", nullable=False)
     resolved_by: Mapped[str] = mapped_column(String(200), default="", nullable=False)
 
@@ -297,7 +329,7 @@ class ChecklistModel(TimestampMixin, Base):
     status: Mapped[str] = mapped_column(String(30), default="DRAFT", nullable=False, index=True)
     description: Mapped[str] = mapped_column(Text, default="", nullable=False)
     signed_off_by: Mapped[str] = mapped_column(String(200), default="", nullable=False)
-    signed_off_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    signed_off_at: Mapped[datetime | None] = mapped_column(UTCDateTime, nullable=True)
 
     items: Mapped[list["ChecklistItemModel"]] = relationship(back_populates="checklist")
 
@@ -318,7 +350,7 @@ class ChecklistItemModel(TimestampMixin, Base):
     comment: Mapped[str] = mapped_column(Text, default="", nullable=False)
     evidence_path: Mapped[str] = mapped_column(String(1000), default="", nullable=False)
     responsible_person: Mapped[str] = mapped_column(String(200), default="", nullable=False)
-    tested_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    tested_at: Mapped[datetime | None] = mapped_column(UTCDateTime, nullable=True)
 
     checklist: Mapped[ChecklistModel] = relationship(back_populates="items")
 

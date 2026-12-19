@@ -1,5 +1,46 @@
 # AFET — Test Report
 
+## M08 — Security & Quality (2026-12-19)
+
+### Kết quả
+
+| Loại test | Số lượng | Kết quả |
+|---|---|---|
+| Unit tests | 87 | PASS |
+| Integration tests (bao gồm 6 timestamp tests mới) | 157 | PASS |
+| UI smoke tests (pytest-qt, offscreen) | 23 | PASS |
+| **Tổng** | **267** | **PASS** |
+
+### Lệnh đã chạy
+
+```bash
+python -m pytest tests/ -q
+# 267 passed
+
+pip-audit -r requirements.txt
+# No known vulnerabilities found
+```
+
+### Phạm vi M08 — Security & Quality
+
+- **TD-008 (timestamp consistency):** `UTCDateTime` TypeDecorator — naive UTC trong DB, tz-aware UTC trong ứng dụng. 6 tests: reload tz-aware, naive→UTC, aware(+7)→UTC, soft-delete, update refresh, nullable round-trip.
+- **Tương thích ngược:** DB thực tế (2 projects, 4 devices, naive timestamps) đọc ra tz-aware UTC đúng — không cần migration.
+- **TD-011 (security review):** `docs/SECURITY_REVIEW.md` — audit thủ công + pip-audit PASS. ANBM chính thức: NOT_VERIFIED (cần Sandbox).
+- **Dependency audit:** pip-audit không phát hiện lỗ hổng.
+
+### Quality Gate M08
+
+| Hạng mục | Trạng thái |
+|---|---|
+| Unit tests | PASS |
+| Integration tests | PASS |
+| Regression tests | PASS (toàn bộ suite) |
+| UI smoke tests | PASS |
+| Database migration tests | NOT_APPLICABLE — không đổi schema |
+| Packaging validation | NOT_APPLICABLE — không đổi packaging ở M08 |
+| Documentation update | PASS |
+| ANBM security review chính thức | NOT_VERIFIED |
+
 ## M08 — Production Analyzer & Knowledge Base (2026-12-18)
 
 ### Kết quả

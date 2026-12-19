@@ -125,6 +125,11 @@ Code returns: 0/3
 - docs\PROJECT_STATUS.md
 - docs\NEXT_STEPS.md
 - afet\ui\theme\theme.py
+- README.md
+- docs\TECHNICAL_DEBT.md
+- docs\ROADMAP.md
+- tests\integration\test_timestamps.py
+- docs\SECURITY_REVIEW.md
 
 ## Security
 None

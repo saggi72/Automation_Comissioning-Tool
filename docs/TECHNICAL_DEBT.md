@@ -1,17 +1,23 @@
 # AFET — Technical Debt
 
-Cập nhật sau baseline v1.0.0 (M00–M07).
+Cập nhật sau audit post-v1.0.0 (2026-12-19). Trạng thái được **xác minh lại với source thực tế**, không dựa vào tài liệu cũ.
 
-| ID | Mô tả | Mức độ | Kế hoạch |
-|---|---|---|---|
-| TD-001 | ~~`.idea/` đang được stage vào git index~~ | — | **Đã giải quyết** — gỡ khỏi index, `.gitignore` chặn |
-| TD-002 | ~~Repository chưa có commit nào~~ | — | **Đã giải quyết** — baseline commit `094a0e4` + tag `v1.0.0` |
-| TD-003 | Chưa có CI/CD | Thấp | Tự động hóa test + build (GitHub Actions hoặc tương đương) |
-| TD-004 | ~~Chưa có packaging~~ | — | **Đã giải quyết (M07)** — PyInstaller one-folder, `dist/AFET/AFET.exe` |
-| TD-005 | UI chỉ tiếng Anh, chưa có i18n | Thấp | Cân nhắc khi có yêu cầu đa ngôn ngữ |
-| TD-006 | Chưa có protocol adapter thực tế (Modbus/OPC UA/MQTT) | Cao | Khai báo NOT_AVAILABLE trung thực; mọi kết quả phần cứng là NOT_VERIFIED cho đến khi có thiết bị thật |
-| TD-007 | Production Analyzer + Knowledge Base là placeholder | Trung bình | Cần nguồn dữ liệu sản xuất / use case rõ ràng trước khi triển khai |
-| TD-008 | Timestamp tz-aware vs naive không nhất quán (SQLite) | Thấp | Chỉ ảnh hưởng so sánh thời gian; cân nhắc TypeDecorator UTC |
-| TD-009 | Tree refresh N+1 queries | Thấp | Chấp nhận ở quy mô hiện tại; tối ưu khi dữ liệu lớn |
-| TD-010 | Code signing / installer MSI / auto-update chưa có | Thấp | Bước tương lai trong `docs/RELEASE_CHECKLIST.md` |
-| TD-011 | Chưa có security review chính thức | Trung bình | Người dùng chạy `/security-review` trước khi phát hành |
+| ID | Mô tả | Mức độ | Trạng thái xác minh | Kế hoạch |
+|---|---|---|---|---|
+| TD-001 | `.idea/` stage vào git index | — | **RESOLVED** — `git ls-files` không còn `.idea` | — |
+| TD-002 | Repository chưa có commit | — | **RESOLVED** — baseline `094a0e4`, tag `v1.0.0`, HEAD `50da03b` | — |
+| TD-003 | Chưa có CI/CD | Thấp | **CONFIRMED** — không có `.github/` | M09 — GitHub Actions |
+| TD-004 | Chưa có packaging | — | **RESOLVED (M07)** — `afet.spec`, `dist/AFET/AFET.exe` | — |
+| TD-005 | UI chỉ tiếng Anh, chưa i18n | Thấp | **CONFIRMED** — chuỗi UI hardcode tiếng Anh | Ngoài roadmap hiện tại |
+| TD-006 | Chưa có protocol adapter thực tế | Cao | **CONFIRMED** — 6 adapter khai báo `NOT_AVAILABLE` trong `afet/domain/adapters.py` | M10 — Modbus TCP → OPC UA → MQTT |
+| TD-007 | Production Analyzer + Knowledge Base là placeholder | — | **RESOLVED (commit `e7a15ef`)** — cả 2 module đã triển khai đầy đủ với tests | M11 — verify & bổ sung workflow |
+| TD-008 | Timestamp tz-aware vs naive không nhất quán | Trung bình | **CONFIRMED** — `utcnow()` trả tz-aware nhưng cột `DateTime` naive; reload trả naive | M08 — TypeDecorator UTC |
+| TD-009 | Tree refresh N+1 queries | Thấp | **CONFIRMED** — `_refresh_explorer` query theo từng cấp/cây cha | M12 — lazy loading + benchmark |
+| TD-010 | Code signing / MSI / auto-update | Thấp | **CONFIRMED** — chưa có | M12 — installer + signing prep |
+| TD-011 | Chưa có security review chính thức | Trung bình | **CONFIRMED** — audit thủ công có (`docs/SECURITY_AUDIT.md`); ANBM `/security-review` NOT_VERIFIED (cần Sandbox) | M08 — `docs/SECURITY_REVIEW.md` |
+
+## Ghi chú audit
+
+- **Baseline thực tế:** repo đã vượt baseline được nêu (`094a0e4`/v1.0.0) — HEAD hiện tại `50da03b` gồm M08 Production & Knowledge, security fixes (`3e35b13`), và theme fixes. Mọi milestone mới phải giữ nguyên các chức năng này.
+- **TD-007 đã lỗi thời** trong tài liệu cũ; đã đánh dấu RESOLVED sau khi xác minh source.
+- **TD-008** là hạng mục chính của M08 cùng với TD-011.

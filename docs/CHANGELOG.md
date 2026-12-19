@@ -1,6 +1,26 @@
 # AFET — Changelog
 
-## [M08] — 2026-12-18
+## [M08 — Security & Quality] — 2026-12-19
+
+### Added
+
+- `UTCDateTime` TypeDecorator (`afet/infrastructure/db/models.py`): timestamps lưu naive UTC trong SQLite, trả tz-aware UTC cho ứng dụng — khắc phục TD-008.
+- `tests/integration/test_timestamps.py` — 6 tests cho naive/aware datetime handling.
+- `docs/SECURITY_REVIEW.md` — security review thủ công + dependency audit (TD-011).
+- `docs/TECHNICAL_DEBT.md` — xác minh lại toàn bộ TD-001→TD-011 với source thực tế.
+- `docs/ROADMAP.md` — roadmap post-v1.0.0 (M08–M12).
+
+### Changed
+
+- Tất cả cột `DateTime` trong ORM models chuyển sang `UTCDateTime` (8 cột).
+
+### Verified
+
+- `pip-audit -r requirements.txt`: không có lỗ hổng đã biết.
+- Tương thích ngược: DB cũ (naive timestamps) đọc ra tz-aware UTC đúng, không cần migration.
+- 267/267 tests pass.
+
+## [M08 — Production & Knowledge] — 2026-12-18
 
 ### Added
 

@@ -2,50 +2,52 @@
 
 Mỗi milestone chỉ chuyển tiếp khi đạt Quality Gate (xem `docs/TEST_STRATEGY.md`).
 
-## M00 — Repository Audit & Foundation ✅ (2026-12-17)
+## Baseline v1.0.0 — M00–M07 ✅ (2026-12-17 → 2026-12-18)
 
-- Audit repository, môi trường, dependencies.
-- Tạo baseline docs: PROJECT_STATUS, ARCHITECTURE, ROADMAP, TECHNICAL_DEBT, TEST_STRATEGY.
-- README, .gitignore.
+| Milestone | Nội dung | Trạng thái |
+|---|---|---|
+| M00 | Repository Audit & Foundation | ✅ |
+| M01 | Foundation & Project/Machine Manager | ✅ |
+| M02 | I/O Commissioning | ✅ |
+| M03 | Network Diagnostic | ✅ |
+| M04 | Backup & Troubleshooting | ✅ |
+| M05 | Electrical & Motion Utilities | ✅ |
+| M06 | FAT/SAT & Report | ✅ |
+| M07 | Integration & Release (PyInstaller, docs) | ✅ |
 
-## M01 — Foundation & Project/Machine Manager
+## Post-v1.0.0 — M08–M12
 
-- Project skeleton theo kiến trúc layered.
-- DB foundation: SQLite + SQLAlchemy + Alembic.
-- Logging foundation.
-- UI shell: main window, navigation, dashboard, Project Explorer.
-- CRUD: Project → Plant → Production Line → Machine → Station → Device.
-- Device fields đầy đủ theo spec, tài liệu đính kèm, lịch sử bảo trì.
-- Unit + integration tests.
+### M08 — Security & Quality
 
-## M02 — I/O Commissioning
+- TD-011: security review chính thức (tài liệu `docs/SECURITY_REVIEW.md`; ANBM `/security-review` khi có Sandbox).
+- TD-008: timestamp nhất quán UTC (TypeDecorator + migration an toàn).
+- Dependency & configuration audit (pip-audit).
+- Input validation, exception handling, audit logging review.
+- Regression testing.
 
-- Import I/O list (Excel/CSV).
-- Quản lý DI/DO/AI/AO, mapping PLC/terminal/device.
-- Test record, trạng thái PASS/FAIL/WARNING/NOT_VERIFIED/NOT_APPLICABLE.
-- Export kết quả, báo cáo I/O.
+### M09 — CI/CD & Release Engineering
 
-## M03 — Network Diagnostic
+- TD-003: GitHub Actions workflow.
+- Static checks + pytest trên runner.
+- Build Windows artifact (one-folder, giữ nguyên `afet.spec`).
+- Verify executable + resources.
+- Publish artifact chỉ qua release workflow tường minh.
 
-- Network interface info, ping, TCP port check.
-- Protocol adapter foundation (Modbus TCP/RTU, OPC UA, MQTT...).
-- Latency monitoring, log analysis, device inventory.
+### M10 — Industrial Protocol Integration
 
-## M04 — Backup & Troubleshooting
+- TD-006: adapter contract chung (metadata, lifecycle, capability, read-only ops, diagnostics, logging, status, test interface).
+- Thứ tự: Modbus TCP → OPC UA → MQTT.
+- Simulator-based integration tests; phân biệt rõ SIMULATED vs real hardware.
+- Không ghi uncontrolled vào thiết bị production; không đổi cấu hình/interlock.
 
-- Backup manager, version history, file hash, comparison.
-- Alarm & troubleshooting database, knowledge base.
+### M11 — Production & Knowledge
 
-## M05 — Electrical & Motion Utilities
+- TD-007: **đã triển khai ở commit `e7a15ef`** — milestone này verify lại workflow thực tế và bổ sung phần còn thiếu (nếu có) thay vì tạo lại.
+- Production import, cycle time, OEE, downtime, alarm Pareto, knowledge search, troubleshooting records.
+- Không dùng dữ liệu demo như dữ liệu production đã xác minh.
 
-- Thư viện tính toán điện (M07) và motion (M08) với unit test đầy đủ.
+### M12 — Performance & Distribution
 
-## M06 — FAT/SAT & Report
-
-- Checklist manager, evidence, sign-off.
-- Report generator (PDF/Excel/CSV/HTML).
-
-## M07 — Integration & Release
-
-- Hoàn thiện adapter, security, performance.
-- PyInstaller packaging, tài liệu người dùng.
+- TD-009: query optimization, tree lazy loading, performance benchmarks.
+- TD-010: MSI installer, code signing preparation, update architecture, release checklist.
+- Không auto-update âm thầm thay file ứng dụng.

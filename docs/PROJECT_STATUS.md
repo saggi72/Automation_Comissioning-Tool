@@ -126,6 +126,22 @@ Repository là project khởi tạo trống. Toàn bộ AFET được xây dựn
 
 ---
 
+# Cập nhật M08 — Security & Quality (post-v1.0.0, 2026-12-19)
+
+## Trạng thái: IMPLEMENTED — Quality Gate PASS (ANBM review NOT_VERIFIED)
+
+| Hạng mục | Trạng thái | Ghi chú |
+|---|---|---|
+| TD-008 Timestamp consistency | PASS | `UTCDateTime` TypeDecorator — naive UTC trong DB, tz-aware UTC trong app; 6 tests |
+| Tương thích ngược DB cũ | PASS | Đọc DB thực tế ra tz-aware UTC đúng; không cần migration |
+| TD-011 Security review | PASS (thủ công) | `docs/SECURITY_REVIEW.md`; ANBM chính thức NOT_VERIFIED |
+| Dependency audit | PASS | `pip-audit`: không có lỗ hổng đã biết |
+| TD audit (001→011) | PASS | `docs/TECHNICAL_DEBT.md` xác minh lại với source |
+| Roadmap post-v1.0.0 | PASS | `docs/ROADMAP.md` M08–M12 |
+| Tests | PASS | 267/267 (87 unit, 157 integration, 23 UI smoke) |
+
+---
+
 # Cập nhật M07 — Integration & Release (2026-12-18)
 
 ## Trạng thái: IMPLEMENTED — chờ review
