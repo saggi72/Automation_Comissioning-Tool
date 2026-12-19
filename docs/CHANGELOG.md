@@ -1,5 +1,23 @@
 # AFET — Changelog
 
+## [M10 stage 2 — OPC UA adapter] — 2026-12-19
+
+### Added
+
+- **OPC UA adapter** (`afet/infrastructure/network/opc_ua.py`): read-only node value reader qua asyncua; event loop riêng trong background thread; diagnostics events; validate endpoint/node_id.
+- **Tests với simulator:** `tests/integration/test_opcua_adapter.py` — 9 tests với asyncua server trong thread (đọc node value, lỗi kết nối, node không tồn tại, diagnostics, registry).
+- `asyncua>=2.0` trong `requirements.txt`.
+
+### Changed
+
+- Registry: `opc_ua` chuyển từ `NOT_AVAILABLE` → `IMPLEMENTED`. Còn lại `NOT_AVAILABLE`: `modbus_rtu`, `profinet`, `ethernet_ip`.
+- Tests cũ cập nhật theo capability mới.
+
+### Verified
+
+- 298/298 tests pass (bao gồm 9 OPC UA tests mới); ruff clean.
+- **Lưu ý:** kết quả với **simulator** (asyncua server) — real hardware NOT_VERIFIED.
+
 ## [M12 — Performance & Distribution] — 2026-12-19
 
 ### Added

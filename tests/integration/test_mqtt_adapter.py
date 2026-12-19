@@ -168,7 +168,7 @@ def test_registry_reports_mqtt_as_implemented():
     mqtt_adapter = registry.get("mqtt")
     assert mqtt_adapter is not None
     assert mqtt_adapter.info.capability == AdapterCapability.IMPLEMENTED
-    for adapter_id in ("modbus_rtu", "opc_ua", "profinet", "ethernet_ip"):
+    for adapter_id in ("modbus_rtu", "profinet", "ethernet_ip"):
         adapter = registry.get(adapter_id)
         assert adapter is not None
         assert adapter.info.capability == AdapterCapability.NOT_AVAILABLE

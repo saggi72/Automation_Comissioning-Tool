@@ -82,7 +82,7 @@ def test_list_adapters_reports_capabilities_honestly(network_service):
     # Implemented adapters report IMPLEMENTED; the rest stay NOT_AVAILABLE.
     assert by_id["modbus_tcp"] == AdapterCapability.IMPLEMENTED
     assert by_id["mqtt"] == AdapterCapability.IMPLEMENTED
-    assert by_id["opc_ua"] == AdapterCapability.NOT_AVAILABLE
+    assert by_id["opc_ua"] == AdapterCapability.IMPLEMENTED
     assert by_id["modbus_rtu"] == AdapterCapability.NOT_AVAILABLE
 
 

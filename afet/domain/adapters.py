@@ -167,29 +167,24 @@ class AdapterRegistry:
 def build_default_registry() -> AdapterRegistry:
     """Registry with the protocol adapters available in AFET.
 
-    Modbus TCP and MQTT are implemented (read-only). The remaining industrial
-    protocol adapters are declared as NOT_AVAILABLE so the UI reports the truth.
+    Modbus TCP, MQTT and OPC UA are implemented (read-only). The remaining
+    industrial protocol adapters are declared as NOT_AVAILABLE so the UI
+    reports the truth.
     """
     from afet.infrastructure.network.modbus_tcp import ModbusTcpAdapter
     from afet.infrastructure.network.mqtt import MqttAdapter
+    from afet.infrastructure.network.opc_ua import OpcUaAdapter
 
     registry = AdapterRegistry()
     registry.register(ModbusTcpAdapter())
     registry.register(MqttAdapter())
+    registry.register(OpcUaAdapter())
     declared = [
         AdapterInfo(
             adapter_id="modbus_rtu",
             version="0.0.0",
             vendor="AFET",
             supported_protocols=("Modbus RTU",),
-            supported_operations=("read",),
-            capability=AdapterCapability.NOT_AVAILABLE,
-        ),
-        AdapterInfo(
-            adapter_id="opc_ua",
-            version="0.0.0",
-            vendor="AFET",
-            supported_protocols=("OPC UA",),
             supported_operations=("read",),
             capability=AdapterCapability.NOT_AVAILABLE,
         ),

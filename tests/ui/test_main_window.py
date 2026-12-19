@@ -146,7 +146,7 @@ def test_network_page_shows_interfaces_and_adapters(window):
     # Implemented adapters report IMPLEMENTED; the rest stay NOT_AVAILABLE.
     assert capability_by_id["modbus_tcp"] == "IMPLEMENTED"
     assert capability_by_id["mqtt"] == "IMPLEMENTED"
-    assert capability_by_id["opc_ua"] == "NOT_AVAILABLE"
+    assert capability_by_id["opc_ua"] == "IMPLEMENTED"
 
 
 def test_backup_page_shows_backups_and_versions(window, tmp_path):

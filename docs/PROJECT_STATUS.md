@@ -126,6 +126,22 @@ Repository là project khởi tạo trống. Toàn bộ AFET được xây dựn
 
 ---
 
+# Cập nhật M10 stage 2 — OPC UA adapter (post-v1.0.0, 2026-12-19)
+
+## Trạng thái: IMPLEMENTED — Quality Gate PASS (real hardware NOT_VERIFIED)
+
+| Hạng mục | Trạng thái | Ghi chú |
+|---|---|---|
+| OPC UA adapter | PASS (simulator) | Read-only node value; 9 tests với asyncua server |
+| Modbus TCP adapter | PASS (simulator) | Từ M10 stage 1 |
+| MQTT adapter | PASS (simulator) | Từ M10 stage 1 |
+| Modbus RTU / PROFINET / EtherNet/IP | NOT_AVAILABLE | Chưa triển khai |
+| Real hardware validation | NOT_VERIFIED | Chưa có thiết bị thật |
+| Tests | PASS | 298/298 |
+| Static checks | PASS | ruff All checks passed |
+
+---
+
 # Cập nhật M12 — Performance & Distribution (post-v1.0.0, 2026-12-19)
 
 ## Trạng thái: IMPLEMENTED — Quality Gate PASS (installer build NOT_VERIFIED)

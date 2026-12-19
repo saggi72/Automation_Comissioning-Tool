@@ -161,7 +161,7 @@ def test_registry_reports_modbus_tcp_as_implemented():
     assert modbus is not None
     assert modbus.info.capability == AdapterCapability.IMPLEMENTED
     # Other protocols stay honestly NOT_AVAILABLE
-    for adapter_id in ("modbus_rtu", "opc_ua", "profinet", "ethernet_ip"):
+    for adapter_id in ("modbus_rtu", "profinet", "ethernet_ip"):
         adapter = registry.get(adapter_id)
         assert adapter is not None
         assert adapter.info.capability == AdapterCapability.NOT_AVAILABLE

@@ -71,7 +71,7 @@ def test_default_registry_declares_protocols_honestly():
     ids = {adapter.info.adapter_id for adapter in adapters}
     assert {"modbus_tcp", "modbus_rtu", "opc_ua", "mqtt"} <= ids
     # Implemented adapters report IMPLEMENTED; the rest stay NOT_AVAILABLE.
-    implemented = {"modbus_tcp", "mqtt"}
+    implemented = {"modbus_tcp", "mqtt", "opc_ua"}
     for adapter in adapters:
         if adapter.info.adapter_id in implemented:
             assert adapter.info.capability == AdapterCapability.IMPLEMENTED

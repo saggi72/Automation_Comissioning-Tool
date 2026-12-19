@@ -150,6 +150,8 @@ Code returns: 0/3
 - tests\integration\test_performance.py
 - scripts\installer.iss
 - docs\RELEASE_CHECKLIST.md
+- afet\infrastructure\network\opc_ua.py
+- tests\integration\test_opcua_adapter.py
 
 ## Security
 None

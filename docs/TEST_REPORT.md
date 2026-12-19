@@ -1,5 +1,44 @@
 # AFET — Test Report
 
+## M10 stage 2 — OPC UA adapter (2026-12-19)
+
+### Kết quả
+
+| Loại test | Số lượng | Kết quả |
+|---|---|---|
+| Static checks (ruff) | — | PASS — All checks passed |
+| Unit tests | 87 | PASS |
+| Integration tests (bao gồm 9 OPC UA tests mới) | 188 | PASS |
+| UI smoke tests (pytest-qt, offscreen) | 23 | PASS |
+| **Tổng** | **298** | **PASS** |
+
+### Lệnh đã chạy
+
+```bash
+ruff check afet tests scripts
+# All checks passed!
+
+python -m pytest tests/ -q
+# 298 passed
+```
+
+### Phạm vi — OPC UA adapter (TD-006 stage 2)
+
+- **OPC UA** (`afet/infrastructure/network/opc_ua.py`): read-only node value; event loop riêng trong background thread (asyncua là asyncio-based); diagnostics; validate endpoint + node_id.
+- **Simulator tests:** asyncua server trong thread — 9 tests (đọc node value 42.5, lỗi kết nối, node không tồn tại, thiếu node_id, diagnostics, registry).
+
+### Quality Gate
+
+| Hạng mục | Trạng thái |
+|---|---|
+| Static checks | PASS |
+| Unit tests | PASS |
+| Integration tests | PASS |
+| Regression tests | PASS |
+| UI smoke tests | PASS |
+| **Real hardware validation** | **NOT_VERIFIED** — chỉ test với simulator |
+| Modbus RTU / PROFINET / EtherNet/IP | NOT_AVAILABLE — chưa triển khai |
+
 ## M12 — Performance & Distribution (2026-12-19)
 
 ### Kết quả
