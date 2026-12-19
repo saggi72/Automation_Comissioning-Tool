@@ -47,6 +47,29 @@ QToolTip {{
     border: 1px solid {PALETTE.border};
     padding: 4px 8px;
 }}
+QMenuBar {{
+    background-color: {PALETTE.bg_alt};
+    color: {PALETTE.text};
+}}
+QMenuBar::item {{
+    background-color: transparent;
+    padding: 4px 10px;
+}}
+QMenuBar::item:selected {{
+    background-color: {PALETTE.surface_alt};
+}}
+QMenu {{
+    background-color: {PALETTE.surface};
+    color: {PALETTE.text};
+    border: 1px solid {PALETTE.border};
+}}
+QMenu::item {{
+    padding: 6px 24px;
+}}
+QMenu::item:selected {{
+    background-color: {PALETTE.accent};
+    color: white;
+}}
 
 /* ---- Top navigation ---- */
 QFrame#TopNav {{
@@ -188,6 +211,26 @@ QComboBox QAbstractItemView {{
     background-color: {PALETTE.surface};
     border: 1px solid {PALETTE.border};
     selection-background-color: {PALETTE.accent};
+}}
+
+/* ---- Lists ---- */
+QListWidget, QListView {{
+    background-color: {PALETTE.surface};
+    border: 1px solid {PALETTE.border};
+    border-radius: 6px;
+    color: {PALETTE.text};
+    outline: none;
+}}
+QListWidget::item, QListView::item {{
+    padding: 8px 10px;
+    border-radius: 4px;
+}}
+QListWidget::item:hover, QListView::item:hover {{
+    background-color: {PALETTE.surface_alt};
+}}
+QListWidget::item:selected, QListView::item:selected {{
+    background-color: {PALETTE.accent};
+    color: white;
 }}
 
 /* ---- Tables ---- */
