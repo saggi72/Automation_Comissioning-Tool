@@ -7,10 +7,8 @@ explicit "No data" state instead of fabricated values.
 from __future__ import annotations
 
 import qtawesome as qta
-from PyQt6.QtCore import Qt
 from PyQt6.QtWidgets import (
     QFrame,
-    QGridLayout,
     QHBoxLayout,
     QLabel,
     QListWidget,

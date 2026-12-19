@@ -33,7 +33,7 @@ def test_soft_deleted_rows_are_hidden(session_factory):
     with session_factory() as session:
         repository = repo.ProjectRepository(session)
         first = repository.add(Project(name="P1"))
-        second = repository.add(Project(name="P2"))
+        repository.add(Project(name="P2"))
         session.commit()
         repository.soft_delete(first.id)
         session.commit()

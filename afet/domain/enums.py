@@ -57,7 +57,7 @@ class IoTestStatus(str, Enum):
     """Commissioning test statuses."""
 
     NOT_TESTED = "NOT_TESTED"
-    PASS = "PASS"
+    PASS = "PASS"  # noqa: S105 - test status, not a credential
     FAIL = "FAIL"
     WARNING = "WARNING"
     NOT_VERIFIED = "NOT_VERIFIED"
@@ -108,7 +108,7 @@ class ChecklistItemStatus(str, Enum):
     """Checklist item result statuses."""
 
     NOT_TESTED = "NOT_TESTED"
-    PASS = "PASS"
+    PASS = "PASS"  # noqa: S105 - test status, not a credential
     FAIL = "FAIL"
     WARNING = "WARNING"
     NOT_VERIFIED = "NOT_VERIFIED"

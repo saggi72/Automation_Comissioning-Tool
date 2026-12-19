@@ -290,8 +290,8 @@ class ProductionService:
         for record in records:
             by_date.setdefault(record.record_date, []).append(record)
         trend: list[tuple[str, float]] = []
-        for date in sorted(by_date):
-            day_records = by_date[date]
+        for day in sorted(by_date):
+            day_records = by_date[day]
             planned = sum(r.planned_minutes for r in day_records)
             run = sum(r.run_minutes for r in day_records)
             units = sum(r.units_produced for r in day_records)
@@ -300,7 +300,7 @@ class ProductionService:
             availability = run / planned if planned > 0 else 0.0
             performance = (ideal / 60.0) / run if run > 0 else 0.0
             quality = good / units if units > 0 else 0.0
-            trend.append((date, round(availability * performance * quality, 4)))
+            trend.append((day, round(availability * performance * quality, 4)))
         return trend
 
     # -- file reading ----------------------------------------------------

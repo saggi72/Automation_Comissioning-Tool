@@ -7,8 +7,8 @@ Create Date: 2026-12-18
 
 from __future__ import annotations
 
-from alembic import op
 import sqlalchemy as sa
+from alembic import op
 
 revision = "0003_io_tag_unique"
 down_revision = "0002_io_commissioning"

@@ -1,0 +1,58 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run tests (offscreen Qt)
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: python -m pytest tests/ -q
+
+      - name: Generate icon
+        run: python scripts/make_icon.py
+
+      - name: Build one-folder executable
+        run: pyinstaller --noconfirm --clean afet.spec
+
+      - name: Verify executable and required resources
+        shell: pwsh
+        run: |
+          $exe = "dist/AFET/AFET.exe"
+          if (-not (Test-Path $exe)) { throw "Missing $exe" }
+          $migrations = "dist/AFET/_internal/afet/infrastructure/db/migrations"
+          if (-not (Test-Path $migrations)) { throw "Missing migrations folder" }
+          $versions = Get-ChildItem "$migrations/versions" -Filter "*.py" | Measure-Object
+          if ($versions.Count -lt 7) { throw "Expected at least 7 migration files, found $($versions.Count)" }
+          Write-Host "Executable and $($versions.Count) migrations verified."
+
+      - name: Package artifact
+        shell: pwsh
+        run: Compress-Archive -Path dist/AFET -DestinationPath "AFET-${{ github.ref_name }}-windows.zip"
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: AFET-${{ github.ref_name }}-windows.zip
+          generate_release_notes: true

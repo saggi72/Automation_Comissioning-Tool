@@ -244,7 +244,7 @@ class ChecklistPage(QWidget):
         except ValidationError as error:
             QMessageBox.warning(self, "New Checklist", "\n".join(error.errors))
             return
-        except Exception as error:  # noqa: BLE001 - surface unexpected errors
+        except Exception as error:
             QMessageBox.critical(self, "New Checklist", str(error))
             return
         self.refresh()
@@ -262,7 +262,7 @@ class ChecklistPage(QWidget):
         except ValidationError as error:
             QMessageBox.warning(self, "Set Result", "\n".join(error.errors))
             return
-        except Exception as error:  # noqa: BLE001
+        except Exception as error:
             QMessageBox.critical(self, "Set Result", str(error))
             return
         self._refresh_items()
@@ -283,7 +283,7 @@ class ChecklistPage(QWidget):
         except ValidationError as error:
             QMessageBox.warning(self, "Sign Off", "\n".join(error.errors))
             return
-        except Exception as error:  # noqa: BLE001
+        except Exception as error:
             QMessageBox.critical(self, "Sign Off", str(error))
             return
         self.refresh()
@@ -300,7 +300,7 @@ class ChecklistPage(QWidget):
             return
         try:
             self._service.delete_checklist(checklist_id)
-        except Exception as error:  # noqa: BLE001
+        except Exception as error:
             QMessageBox.critical(self, "Delete Checklist", str(error))
             return
         self.refresh()

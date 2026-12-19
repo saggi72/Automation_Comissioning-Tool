@@ -1,5 +1,24 @@
 # AFET — Changelog
 
+## [M09 — CI/CD & Release Engineering] — 2026-12-19
+
+### Added
+
+- `.github/workflows/ci.yml` — CI trên `windows-latest`: ruff static checks, pytest (offscreen Qt), pip-audit.
+- `.github/workflows/release.yml` — release workflow khi push tag `v*`: test → icon → PyInstaller one-folder → verify exe + migrations → zip artifact → GitHub Release.
+- `ruff.toml` — cấu hình lint (py312, line-length 120, rules E/F/W/I/UP/B/S/PLW/RUF; ignore false positive cho tiếng Việt).
+- `ruff>=0.8` trong `requirements.txt`.
+
+### Changed
+
+- Toàn bộ codebase pass `ruff check` (116 auto-fix + fix thủ công: unused imports/variables, import order, datetime.timezone.utc → UTC, quoted annotations).
+- `scripts/demo_seed.py` — import chuyển vào section với noqa hợp lệ.
+
+### Verified
+
+- `ruff check afet tests scripts`: All checks passed.
+- 267/267 tests pass sau khi fix lint.
+
 ## [M08 — Security & Quality] — 2026-12-19
 
 ### Added

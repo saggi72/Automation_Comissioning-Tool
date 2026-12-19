@@ -99,7 +99,7 @@ class ReportsPage(QWidget):
     def _preview(self) -> None:
         try:
             report = self._build_report()
-        except Exception as error:  # noqa: BLE001 - surface unexpected errors
+        except Exception as error:
             QMessageBox.critical(self, "Preview", str(error))
             return
         lines = [report.title, "=" * len(report.title)]
@@ -133,7 +133,7 @@ class ReportsPage(QWidget):
         try:
             report = self._build_report()
             self._service.export(report, path)
-        except Exception as error:  # noqa: BLE001
+        except Exception as error:
             QMessageBox.critical(self, "Export", str(error))
             return
         QMessageBox.information(self, "Export", f"Report exported to {path}")

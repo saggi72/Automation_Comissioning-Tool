@@ -16,7 +16,6 @@ from PyQt6.QtWidgets import (
     QFileDialog,
     QHBoxLayout,
     QHeaderView,
-    QLabel,
     QLineEdit,
     QMessageBox,
     QPushButton,
@@ -210,7 +209,7 @@ class KnowledgePage(QWidget):
         except ValidationError as error:
             QMessageBox.warning(self, "New Document", "\n".join(error.errors))
             return
-        except Exception as error:  # noqa: BLE001 - surface unexpected errors
+        except Exception as error:
             QMessageBox.critical(self, "New Document", str(error))
             return
         self.refresh()
@@ -233,7 +232,7 @@ class KnowledgePage(QWidget):
         except ValidationError as error:
             QMessageBox.warning(self, "Edit Document", "\n".join(error.errors))
             return
-        except Exception as error:  # noqa: BLE001
+        except Exception as error:
             QMessageBox.critical(self, "Edit Document", str(error))
             return
         self.refresh()
@@ -252,7 +251,7 @@ class KnowledgePage(QWidget):
         except ValidationError as error:
             QMessageBox.warning(self, "Attach File", "\n".join(error.errors))
             return
-        except Exception as error:  # noqa: BLE001
+        except Exception as error:
             QMessageBox.critical(self, "Attach File", str(error))
             return
         self.refresh()
@@ -270,9 +269,9 @@ class KnowledgePage(QWidget):
             return
         try:
             if sys.platform.startswith("win"):
-                os.startfile(str(path))  # noqa: S606 - user-selected local file
+                os.startfile(str(path))
             else:
-                subprocess.Popen(["xdg-open", str(path)])  # noqa: S603,S607 - user-selected local file
+                subprocess.Popen(["xdg-open", str(path)])
         except OSError as error:
             QMessageBox.critical(self, "Open", str(error))
 
@@ -285,7 +284,7 @@ class KnowledgePage(QWidget):
             return
         try:
             self._service.delete_document(document_id)
-        except Exception as error:  # noqa: BLE001
+        except Exception as error:
             QMessageBox.critical(self, "Delete Document", str(error))
             return
         self.refresh()

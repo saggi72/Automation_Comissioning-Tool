@@ -264,7 +264,7 @@ class TroubleshootingPage(QWidget):
         except ValidationError as error:
             QMessageBox.warning(self, "New Alarm", "\n".join(error.errors))
             return
-        except Exception as error:  # noqa: BLE001
+        except Exception as error:
             QMessageBox.critical(self, "New Alarm", str(error))
             return
         self.refresh()
@@ -286,7 +286,7 @@ class TroubleshootingPage(QWidget):
         except ValidationError as error:
             QMessageBox.warning(self, "Edit Alarm", "\n".join(error.errors))
             return
-        except Exception as error:  # noqa: BLE001
+        except Exception as error:
             QMessageBox.critical(self, "Edit Alarm", str(error))
             return
         self.refresh()
@@ -305,7 +305,7 @@ class TroubleshootingPage(QWidget):
         except ValidationError as error:
             QMessageBox.warning(self, "Add Record", "\n".join(error.errors))
             return
-        except Exception as error:  # noqa: BLE001
+        except Exception as error:
             QMessageBox.critical(self, "Add Record", str(error))
             return
         self.refresh()
@@ -317,7 +317,7 @@ class TroubleshootingPage(QWidget):
             return
         try:
             count = self._service.export_alarms(path)
-        except Exception as error:  # noqa: BLE001
+        except Exception as error:
             QMessageBox.critical(self, "Export", str(error))
             return
         self.data_changed.emit()
@@ -334,7 +334,7 @@ class TroubleshootingPage(QWidget):
             return
         try:
             self._service.delete_alarm(alarm_id)
-        except Exception as error:  # noqa: BLE001
+        except Exception as error:
             QMessageBox.critical(self, "Delete Alarm", str(error))
             return
         self.refresh()

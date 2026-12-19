@@ -12,7 +12,6 @@ import hashlib
 import logging
 import shutil
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
 from pathlib import Path
 
 from afet.domain import entities
@@ -286,11 +285,11 @@ class BackupService:
         backup = self.get_backup(version.backup_id)
         name = backup.name if backup else f"backup {version.backup_id}"
         return [
-            f"1. Confirm the machine is in a safe state (stopped, outputs de-energized) before any restore.",
+            "1. Confirm the machine is in a safe state (stopped, outputs de-energized) before any restore.",
             f"2. Verify the backup file first: {version.file_name} (SHA-256 {version.file_hash[:16]}…).",
             f"3. Open the vendor engineering tool for '{name}' and connect to the target device.",
-            f"4. Compare the current device program/parameters with this backup before overwriting.",
-            f"5. Restore manually through the vendor tool — AFET never writes to devices.",
-            f"6. After restore, run the commissioning checklist and record the result in AFET.",
-            f"7. Keep this version in history; do not delete it after a successful restore.",
+            "4. Compare the current device program/parameters with this backup before overwriting.",
+            "5. Restore manually through the vendor tool — AFET never writes to devices.",
+            "6. After restore, run the commissioning checklist and record the result in AFET.",
+            "7. Keep this version in history; do not delete it after a successful restore.",
         ]

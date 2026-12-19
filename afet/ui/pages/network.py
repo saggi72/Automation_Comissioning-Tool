@@ -11,8 +11,6 @@ from PyQt6.QtCore import QThread, pyqtSignal
 from PyQt6.QtGui import QColor
 from PyQt6.QtWidgets import (
     QAbstractItemView,
-    QComboBox,
-    QFormLayout,
     QHBoxLayout,
     QHeaderView,
     QLabel,
@@ -67,7 +65,7 @@ class PingWorker(QThread):
                 self._timeout_ms,
                 should_stop=self.isInterruptionRequested,
             )
-        except Exception as error:  # noqa: BLE001 - report to the UI thread
+        except Exception as error:
             self.failed.emit(str(error))
             return
         self.finished_ok.emit(result)
@@ -94,7 +92,7 @@ class NetworkPage(QWidget):
             self._worker.requestInterruption()
             self._worker.wait(5000)
 
-    def closeEvent(self, event) -> None:  # noqa: N802
+    def closeEvent(self, event) -> None:
         self.shutdown()
         super().closeEvent(event)
 

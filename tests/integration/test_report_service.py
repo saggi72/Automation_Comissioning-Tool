@@ -8,7 +8,7 @@ import pytest
 
 from afet.application.checklist_service import ChecklistService
 from afet.application.report_service import ReportService
-from afet.domain.entities import Alarm, Device, IoPoint
+from afet.domain.entities import Alarm, Device
 from afet.domain.enums import ChecklistType
 
 

@@ -1,0 +1,26 @@
+target-version = "py312"
+line-length = 120
+
+[lint]
+select = ["E", "F", "W", "I", "UP", "B", "S", "PLW", "RUF"]
+ignore = [
+    "E501",    # line length handled by formatter
+    "S101",    # assert in tests
+    "S603",    # subprocess without shell - validated hosts only
+    "S607",    # partial executable path - xdg-open
+    "S606",    # startfile - user-selected local file
+    "PLW1510", # subprocess without check - return code inspected manually
+    "S110",    # try-except-pass - intentional in UI cleanup
+    "S112",    # try-except-continue - intentional in import loops
+    "RUF059",  # unused unpacked variable - tuple unpacking
+    "RUF046",  # unnecessary cast to int - explicit for clarity
+    "RUF001",  # ambiguous unicode - Vietnamese text uses ×, →, °
+    "RUF002",  # ambiguous unicode in docstrings - Vietnamese
+    "RUF003",  # ambiguous unicode in comments - Vietnamese
+    "UP042",   # str+Enum pattern is intentional for JSON serialization
+    "UP046",   # generic class style - keep explicit Generic[T]
+]
+
+[lint.per-file-ignores]
+"tests/**" = ["S", "PLW", "B", "E402"]
+"scripts/**" = ["S", "PLW", "B"]

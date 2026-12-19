@@ -7,7 +7,7 @@ code are assumed to already be UTC (the historical storage format).
 
 from __future__ import annotations
 
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta, timezone
 
 from afet.domain.entities import Checklist, Project
 from afet.infrastructure.db import repositories as repo
@@ -38,7 +38,7 @@ def test_naive_datetime_is_treated_as_utc(session_factory):
 
     with session_factory() as session:
         reloaded = repo.ProjectRepository(session).get(project_id)
-    assert reloaded.created_at == naive.replace(tzinfo=timezone.utc)
+    assert reloaded.created_at == naive.replace(tzinfo=UTC)
 
 
 def test_aware_datetime_in_other_timezone_is_converted_to_utc(session_factory):
@@ -54,7 +54,7 @@ def test_aware_datetime_in_other_timezone_is_converted_to_utc(session_factory):
 
     with session_factory() as session:
         reloaded = repo.ProjectRepository(session).get(project_id)
-    assert reloaded.created_at == datetime(2026, 1, 15, 10, 0, 0, tzinfo=timezone.utc)
+    assert reloaded.created_at == datetime(2026, 1, 15, 10, 0, 0, tzinfo=UTC)
 
 
 def test_soft_delete_sets_tz_aware_deleted_at(session_factory):
@@ -110,9 +110,9 @@ def test_nullable_signed_off_at_roundtrip_is_tz_aware(session_factory, service):
 
     with session_factory() as session:
         row = session.get(repo.models.ChecklistModel, checklist_id)
-        row.signed_off_at = datetime(2026, 2, 1, 8, 0, 0, tzinfo=timezone.utc)
+        row.signed_off_at = datetime(2026, 2, 1, 8, 0, 0, tzinfo=UTC)
         session.commit()
 
     with session_factory() as session:
         reloaded = repo.ChecklistRepository(session).get(checklist_id)
-    assert reloaded.signed_off_at == datetime(2026, 2, 1, 8, 0, 0, tzinfo=timezone.utc)
+    assert reloaded.signed_off_at == datetime(2026, 2, 1, 8, 0, 0, tzinfo=UTC)

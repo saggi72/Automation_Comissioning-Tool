@@ -10,7 +10,7 @@ import csv
 import html
 import logging
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 from afet import __version__
@@ -87,7 +87,7 @@ class ReportService:
         }
         return ReportData(
             title=title,
-            generated_at=datetime.now(timezone.utc),
+            generated_at=datetime.now(UTC),
             project_info=project_info,
         )
 
@@ -450,7 +450,7 @@ class ReportService:
                 try:
                     pdfmetrics.registerFont(TTFont("AFETReport", str(candidate)))
                     return "AFETReport"
-                except Exception:  # noqa: BLE001 - try the next candidate
+                except Exception:
                     continue
         return "Helvetica"
 

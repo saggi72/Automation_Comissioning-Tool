@@ -130,6 +130,14 @@ Code returns: 0/3
 - docs\ROADMAP.md
 - tests\integration\test_timestamps.py
 - docs\SECURITY_REVIEW.md
+- .github\workflows\ci.yml
+- .github\workflows\release.yml
+- ruff.toml
+- afet\application\project_service.py
+- scripts\demo_seed.py
+- tests\integration\test_checklist_service.py
+- tests\integration\test_repositories.py
+- requirements.txt
 
 ## Security
 None

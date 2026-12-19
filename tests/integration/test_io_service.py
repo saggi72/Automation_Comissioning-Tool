@@ -7,7 +7,7 @@ import csv
 import pytest
 
 from afet.application.io_service import IoService
-from afet.domain.entities import Device, IoPoint
+from afet.domain.entities import Device
 from afet.domain.enums import IoTestStatus
 from afet.domain.validation import ValidationError
 

@@ -9,21 +9,21 @@ import os
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
-import pytest  # noqa: E402
+import pytest
 
-from afet.application.backup_service import BackupService  # noqa: E402
-from afet.application.checklist_service import ChecklistService  # noqa: E402
-from afet.application.io_service import IoService  # noqa: E402
-from afet.application.knowledge_service import KnowledgeService  # noqa: E402
-from afet.application.network_service import NetworkService  # noqa: E402
-from afet.application.production_service import ProductionService  # noqa: E402
-from afet.application.project_service import ProjectService  # noqa: E402
-from afet.application.report_service import ReportService  # noqa: E402
-from afet.application.troubleshooting_service import TroubleshootingService  # noqa: E402
-from afet.config import AppPaths  # noqa: E402
-from afet.domain.entities import Device  # noqa: E402
-from afet.infrastructure.db.session import init_database, make_session_factory  # noqa: E402
-from afet.ui.main_window import NAV_ITEMS, MainWindow  # noqa: E402
+from afet.application.backup_service import BackupService
+from afet.application.checklist_service import ChecklistService
+from afet.application.io_service import IoService
+from afet.application.knowledge_service import KnowledgeService
+from afet.application.network_service import NetworkService
+from afet.application.production_service import ProductionService
+from afet.application.project_service import ProjectService
+from afet.application.report_service import ReportService
+from afet.application.troubleshooting_service import TroubleshootingService
+from afet.config import AppPaths
+from afet.domain.entities import Device
+from afet.infrastructure.db.session import init_database, make_session_factory
+from afet.ui.main_window import NAV_ITEMS, MainWindow
 
 
 @pytest.fixture()
@@ -295,7 +295,7 @@ def test_checklist_page_shows_checklists_and_items(window):
     page = main_window._pages["Checklist"]
     assert page._checklists_table.rowCount() == 0
 
-    checklist = main_window._checklist_service.create_checklist("FAT Machine 01", "FAT")
+    main_window._checklist_service.create_checklist("FAT Machine 01", "FAT")
     page.refresh()
     assert page._checklists_table.rowCount() == 1
     assert page._checklists_table.item(0, 0).text() == "FAT Machine 01"

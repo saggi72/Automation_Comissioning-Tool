@@ -1,5 +1,48 @@
 # AFET — Test Report
 
+## M09 — CI/CD & Release Engineering (2026-12-19)
+
+### Kết quả
+
+| Loại test | Số lượng | Kết quả |
+|---|---|---|
+| Static checks (ruff) | — | PASS — All checks passed |
+| Unit tests | 87 | PASS |
+| Integration tests | 157 | PASS |
+| UI smoke tests (pytest-qt, offscreen) | 23 | PASS |
+| **Tổng** | **267** | **PASS** |
+
+### Lệnh đã chạy
+
+```bash
+ruff check afet tests scripts
+# All checks passed!
+
+python -m pytest tests/ -q
+# 267 passed
+```
+
+### Phạm vi M09 — CI/CD & Release Engineering
+
+- **CI workflow** (`.github/workflows/ci.yml`): chạy trên `windows-latest` — ruff, pytest offscreen, pip-audit. Trigger: push/PR vào `master`.
+- **Release workflow** (`.github/workflows/release.yml`): trigger khi push tag `v*` — test → icon → PyInstaller one-folder → verify `AFET.exe` + migrations (≥7 files) → zip → GitHub Release với release notes tự động.
+- **Ruff config** (`ruff.toml`): py312, line-length 120; ignore false positive tiếng Việt (RUF001-003) và pattern cố ý (UP042 str+Enum).
+- **Lint fixes:** 116 auto-fix + 9 thủ công (unused imports/variables, import order, `datetime.timezone.utc` → `UTC`, quoted annotations, loop variable shadowing).
+
+### Quality Gate M09
+
+| Hạng mục | Trạng thái |
+|---|---|
+| Static checks | PASS |
+| Unit tests | PASS |
+| Integration tests | PASS |
+| Regression tests | PASS |
+| UI smoke tests | PASS |
+| CI workflow validation | NOT_VERIFIED — cần push lên GitHub để chạy thật |
+| Release workflow validation | NOT_VERIFIED — cần tag mới để chạy thật |
+| Packaging validation | PASS (local) — PyInstaller build đã verify ở M07; workflow verify tự động |
+| Documentation update | PASS |
+
 ## M08 — Security & Quality (2026-12-19)
 
 ### Kết quả

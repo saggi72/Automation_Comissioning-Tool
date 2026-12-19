@@ -107,7 +107,7 @@ class CalculatorPanel(QWidget):
         calc, widgets, result_box = self._forms[calc_id]
         try:
             result = calc.compute(**self._gather(widgets))
-        except Exception as error:  # noqa: BLE001 - surface unexpected errors in the panel
+        except Exception as error:
             result_box.setText(f"ERROR: {error}")
             result_box.setStyleSheet(f"color: {PALETTE.red};")
             return
@@ -161,7 +161,7 @@ class MotionProfileChart(QWidget):
         self._profile = profile
         self.update()
 
-    def paintEvent(self, event) -> None:  # noqa: N802
+    def paintEvent(self, event) -> None:
         painter = QPainter(self)
         painter.setRenderHint(QPainter.RenderHint.Antialiasing)
         painter.fillRect(self.rect(), QColor(PALETTE.surface))

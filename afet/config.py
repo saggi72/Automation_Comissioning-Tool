@@ -36,7 +36,7 @@ class AppPaths:
     db_path: Path
 
     @classmethod
-    def from_data_dir(cls, data_dir: Path | str) -> "AppPaths":
+    def from_data_dir(cls, data_dir: Path | str) -> AppPaths:
         data_dir = Path(data_dir)
         return cls(
             data_dir=data_dir,

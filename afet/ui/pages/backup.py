@@ -254,7 +254,7 @@ class BackupPage(QWidget):
         except ValidationError as error:
             QMessageBox.warning(self, "New Backup", "\n".join(error.errors))
             return
-        except Exception as error:  # noqa: BLE001 - surface unexpected errors
+        except Exception as error:
             QMessageBox.critical(self, "New Backup", str(error))
             return
         self.refresh()
@@ -277,7 +277,7 @@ class BackupPage(QWidget):
         except ValidationError as error:
             QMessageBox.warning(self, "Import Version", "\n".join(error.errors))
             return
-        except Exception as error:  # noqa: BLE001
+        except Exception as error:
             QMessageBox.critical(self, "Import Version", str(error))
             return
         self._result_log.appendPlainText(
@@ -344,7 +344,7 @@ class BackupPage(QWidget):
             return
         try:
             self._service.delete_backup(backup_id)
-        except Exception as error:  # noqa: BLE001
+        except Exception as error:
             QMessageBox.critical(self, "Delete Backup", str(error))
             return
         self.refresh()

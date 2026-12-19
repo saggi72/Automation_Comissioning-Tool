@@ -142,8 +142,8 @@ signed = checklists.sign_off(checklist.id, "Nguyen Van A")
 print(f"  All items PASS -> sign-off: {signed.status} by {signed.signed_off_by}")
 
 print("=== 9. ELECTRICAL & MOTION CALCS ===")
-from afet.application.electrical_calcs import current_4_20ma, ohm_law
-from afet.application.motion_calcs import motion_profile
+from afet.application.electrical_calcs import current_4_20ma, ohm_law  # noqa: E402 - demo script section
+from afet.application.motion_calcs import motion_profile  # noqa: E402 - demo script section
 
 ohm = ohm_law(voltage=24.0, resistance=100.0)
 print(f"  Ohm's Law: V=24, R=100 -> I={ohm.value} {ohm.unit}")

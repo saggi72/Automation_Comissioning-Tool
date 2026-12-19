@@ -9,7 +9,7 @@ from __future__ import annotations
 import csv
 import logging
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 from sqlalchemy.orm import Session, sessionmaker
@@ -333,7 +333,7 @@ class IoService:
                     comment=comment,
                     evidence_path=evidence_path,
                     tested_by=tested_by,
-                    tested_at=datetime.now(timezone.utc),
+                    tested_at=datetime.now(UTC),
                 )
             )
             point.test_status = status

@@ -5,7 +5,7 @@ from __future__ import annotations
 import logging
 
 import qtawesome as qta
-from PyQt6.QtCore import QTimer, Qt
+from PyQt6.QtCore import Qt, QTimer
 from PyQt6.QtWidgets import (
     QButtonGroup,
     QDockWidget,
@@ -26,12 +26,12 @@ from afet import __version__
 from afet.application.backup_service import BackupService
 from afet.application.checklist_service import ChecklistService
 from afet.application.io_service import IoService
+from afet.application.knowledge_service import KnowledgeService
 from afet.application.network_service import NetworkService
-from afet.application.project_service import ProjectService
 from afet.application.production_service import ProductionService
+from afet.application.project_service import ProjectService
 from afet.application.report_service import ReportService
 from afet.application.troubleshooting_service import TroubleshootingService
-from afet.application.knowledge_service import KnowledgeService
 from afet.config import AppPaths
 from afet.ui.pages.backup import BackupPage
 from afet.ui.pages.checklist import ChecklistPage
@@ -96,7 +96,7 @@ class _QtLogHandler(logging.Handler):
     def emit(self, record: logging.LogRecord) -> None:
         try:
             self._dock.append(self.format(record))
-        except Exception:  # noqa: BLE001 - logging must never crash the app
+        except Exception:
             pass
 
 
@@ -279,7 +279,7 @@ class MainWindow(QMainWindow):
         view_menu = self.menuBar().addMenu("View")
         view_menu.addAction(self._log_dock.toggleViewAction())
 
-    def closeEvent(self, event) -> None:  # noqa: N802
+    def closeEvent(self, event) -> None:
         """Stop background workers and detach the log handler."""
         self._network_page.shutdown()
         logging.getLogger().removeHandler(self._log_handler)

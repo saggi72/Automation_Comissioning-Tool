@@ -9,11 +9,10 @@ from __future__ import annotations
 
 import csv
 import logging
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 from afet.domain import entities
-from afet.domain.enums import AlarmSeverity
 from afet.domain.validation import ValidationError, validate_alarm
 from afet.infrastructure.db import repositories as repo
 
@@ -162,7 +161,7 @@ class TroubleshootingService:
             record = repo.TroubleshootingRecordRepository(session).add(
                 entities.TroubleshootingRecord(
                     alarm_id=alarm_id,
-                    occurred_at=occurred_at or datetime.now(timezone.utc),
+                    occurred_at=occurred_at or datetime.now(UTC),
                     resolved_at=resolved_at,
                     notes=notes.strip(),
                     resolved_by=resolved_by.strip(),

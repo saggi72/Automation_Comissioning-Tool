@@ -254,7 +254,7 @@ class ProjectManagerPage(QWidget):
         except ValidationError as error:
             QMessageBox.warning(self, "Validation", "\n".join(error.errors))
             return
-        except Exception as error:  # noqa: BLE001 - surface unexpected errors to the user
+        except Exception as error:
             QMessageBox.critical(self, "Error", str(error))
             return
         self.refresh()

@@ -163,7 +163,7 @@ class DevicesPage(QWidget):
             except ValidationError as error:
                 QMessageBox.warning(self, "Validation", "\n".join(error.errors))
                 return
-            except Exception as error:  # noqa: BLE001 - surface unexpected errors to the user
+            except Exception as error:
                 QMessageBox.critical(self, "Error", str(error))
                 return
             self.refresh()
@@ -186,7 +186,7 @@ class DevicesPage(QWidget):
             return
         try:
             self._service.delete_device(device_id)
-        except Exception as error:  # noqa: BLE001 - surface unexpected errors to the user
+        except Exception as error:
             QMessageBox.critical(self, "Error", str(error))
             return
         self.refresh()

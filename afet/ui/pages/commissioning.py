@@ -279,7 +279,7 @@ class CommissioningPage(QWidget):
         except ValidationError as error:
             QMessageBox.warning(self, "Import", "\n".join(error.errors))
             return
-        except Exception as error:  # noqa: BLE001 - surface unexpected errors to the user
+        except Exception as error:
             QMessageBox.critical(self, "Import Error", str(error))
             return
 
@@ -307,7 +307,7 @@ class CommissioningPage(QWidget):
         except ValidationError as error:
             QMessageBox.warning(self, "Export", "\n".join(error.errors))
             return
-        except Exception as error:  # noqa: BLE001 - surface unexpected errors to the user
+        except Exception as error:
             QMessageBox.critical(self, "Export Error", str(error))
             return
         self.window().statusBar().showMessage(f"Exported {count} I/O points", 5000)
@@ -335,7 +335,7 @@ class CommissioningPage(QWidget):
         except ValidationError as error:
             QMessageBox.warning(self, "Validation", "\n".join(error.errors))
             return
-        except Exception as error:  # noqa: BLE001 - surface unexpected errors to the user
+        except Exception as error:
             QMessageBox.critical(self, "Error", str(error))
             return
         self.refresh_table()
@@ -358,7 +358,7 @@ class CommissioningPage(QWidget):
             return
         try:
             self._io.delete_point(point_id)
-        except Exception as error:  # noqa: BLE001 - surface unexpected errors to the user
+        except Exception as error:
             QMessageBox.critical(self, "Error", str(error))
             return
         self.refresh_table()

@@ -8,7 +8,7 @@ Conventions:
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from sqlalchemy import Boolean, DateTime, Float, ForeignKey, Integer, String, Text
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
@@ -16,7 +16,7 @@ from sqlalchemy.types import TypeDecorator
 
 
 def utcnow() -> datetime:
-    return datetime.now(timezone.utc)
+    return datetime.now(UTC)
 
 
 class UTCDateTime(TypeDecorator):
@@ -40,14 +40,14 @@ class UTCDateTime(TypeDecorator):
             return None
         if value.tzinfo is None:
             return value
-        return value.astimezone(timezone.utc).replace(tzinfo=None)
+        return value.astimezone(UTC).replace(tzinfo=None)
 
     def process_result_value(self, value: datetime | None, dialect) -> datetime | None:
         if value is None:
             return None
         if value.tzinfo is None:
-            return value.replace(tzinfo=timezone.utc)
-        return value.astimezone(timezone.utc)
+            return value.replace(tzinfo=UTC)
+        return value.astimezone(UTC)
 
 
 class Base(DeclarativeBase):
@@ -69,7 +69,7 @@ class ProjectModel(TimestampMixin, Base):
     name: Mapped[str] = mapped_column(String(200), nullable=False, index=True)
     description: Mapped[str] = mapped_column(Text, default="", nullable=False)
 
-    plants: Mapped[list["PlantModel"]] = relationship(back_populates="project")
+    plants: Mapped[list[PlantModel]] = relationship(back_populates="project")
 
 
 class PlantModel(TimestampMixin, Base):
@@ -84,7 +84,7 @@ class PlantModel(TimestampMixin, Base):
     description: Mapped[str] = mapped_column(Text, default="", nullable=False)
 
     project: Mapped[ProjectModel] = relationship(back_populates="plants")
-    lines: Mapped[list["ProductionLineModel"]] = relationship(back_populates="plant")
+    lines: Mapped[list[ProductionLineModel]] = relationship(back_populates="plant")
 
 
 class ProductionLineModel(TimestampMixin, Base):
@@ -98,7 +98,7 @@ class ProductionLineModel(TimestampMixin, Base):
     description: Mapped[str] = mapped_column(Text, default="", nullable=False)
 
     plant: Mapped[PlantModel] = relationship(back_populates="lines")
-    machines: Mapped[list["MachineModel"]] = relationship(back_populates="line")
+    machines: Mapped[list[MachineModel]] = relationship(back_populates="line")
 
 
 class MachineModel(TimestampMixin, Base):
@@ -114,7 +114,7 @@ class MachineModel(TimestampMixin, Base):
     description: Mapped[str] = mapped_column(Text, default="", nullable=False)
 
     line: Mapped[ProductionLineModel] = relationship(back_populates="machines")
-    stations: Mapped[list["StationModel"]] = relationship(back_populates="machine")
+    stations: Mapped[list[StationModel]] = relationship(back_populates="machine")
 
 
 class StationModel(TimestampMixin, Base):
@@ -128,7 +128,7 @@ class StationModel(TimestampMixin, Base):
     description: Mapped[str] = mapped_column(Text, default="", nullable=False)
 
     machine: Mapped[MachineModel] = relationship(back_populates="stations")
-    devices: Mapped[list["DeviceModel"]] = relationship(back_populates="station")
+    devices: Mapped[list[DeviceModel]] = relationship(back_populates="station")
 
 
 class DeviceModel(TimestampMixin, Base):
@@ -151,8 +151,8 @@ class DeviceModel(TimestampMixin, Base):
     description: Mapped[str] = mapped_column(Text, default="", nullable=False)
 
     station: Mapped[StationModel] = relationship(back_populates="devices")
-    documents: Mapped[list["DeviceDocumentModel"]] = relationship(back_populates="device")
-    maintenance_records: Mapped[list["MaintenanceRecordModel"]] = relationship(
+    documents: Mapped[list[DeviceDocumentModel]] = relationship(back_populates="device")
+    maintenance_records: Mapped[list[MaintenanceRecordModel]] = relationship(
         back_populates="device"
     )
 
@@ -221,7 +221,7 @@ class IoPointModel(TimestampMixin, Base):
     comment: Mapped[str] = mapped_column(Text, default="", nullable=False)
 
     station: Mapped[StationModel] = relationship()
-    test_results: Mapped[list["IoTestResultModel"]] = relationship(back_populates="io_point")
+    test_results: Mapped[list[IoTestResultModel]] = relationship(back_populates="io_point")
 
 
 class IoTestResultModel(TimestampMixin, Base):
@@ -255,7 +255,7 @@ class BackupModel(TimestampMixin, Base):
     )
     description: Mapped[str] = mapped_column(Text, default="", nullable=False)
 
-    versions: Mapped[list["BackupVersionModel"]] = relationship(back_populates="backup")
+    versions: Mapped[list[BackupVersionModel]] = relationship(back_populates="backup")
 
 
 class BackupVersionModel(TimestampMixin, Base):
@@ -299,7 +299,7 @@ class AlarmModel(TimestampMixin, Base):
     resolution_time_minutes: Mapped[int | None] = mapped_column(Integer, nullable=True)
     related_document: Mapped[str] = mapped_column(String(1000), default="", nullable=False)
 
-    records: Mapped[list["TroubleshootingRecordModel"]] = relationship(back_populates="alarm")
+    records: Mapped[list[TroubleshootingRecordModel]] = relationship(back_populates="alarm")
 
 
 class TroubleshootingRecordModel(TimestampMixin, Base):
@@ -331,7 +331,7 @@ class ChecklistModel(TimestampMixin, Base):
     signed_off_by: Mapped[str] = mapped_column(String(200), default="", nullable=False)
     signed_off_at: Mapped[datetime | None] = mapped_column(UTCDateTime, nullable=True)
 
-    items: Mapped[list["ChecklistItemModel"]] = relationship(back_populates="checklist")
+    items: Mapped[list[ChecklistItemModel]] = relationship(back_populates="checklist")
 
 
 class ChecklistItemModel(TimestampMixin, Base):

@@ -126,6 +126,22 @@ Repository là project khởi tạo trống. Toàn bộ AFET được xây dựn
 
 ---
 
+# Cập nhật M09 — CI/CD & Release Engineering (post-v1.0.0, 2026-12-19)
+
+## Trạng thái: IMPLEMENTED — Quality Gate PASS (workflow runtime NOT_VERIFIED)
+
+| Hạng mục | Trạng thái | Ghi chú |
+|---|---|---|
+| TD-003 CI/CD | PASS | `.github/workflows/ci.yml` — ruff + pytest + pip-audit trên windows-latest |
+| Release workflow | PASS | `.github/workflows/release.yml` — tag `v*` → build → verify → GitHub Release |
+| Static checks (ruff) | PASS | `ruff.toml` + toàn bộ codebase pass |
+| Lint fixes | PASS | 116 auto-fix + 9 thủ công |
+| Tests | PASS | 267/267 |
+| CI runtime trên GitHub | NOT_VERIFIED | Cần push để chạy thật |
+| Release runtime | NOT_VERIFIED | Cần tag mới để chạy thật |
+
+---
+
 # Cập nhật M08 — Security & Quality (post-v1.0.0, 2026-12-19)
 
 ## Trạng thái: IMPLEMENTED — Quality Gate PASS (ANBM review NOT_VERIFIED)

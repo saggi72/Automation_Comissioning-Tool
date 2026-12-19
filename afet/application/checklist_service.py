@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import logging
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from afet.domain import entities
 from afet.domain.enums import ChecklistItemStatus, ChecklistStatus, ChecklistType
@@ -238,7 +238,7 @@ class ChecklistService:
             item.comment = comment.strip()
             item.evidence_path = evidence_path.strip()
             item.responsible_person = responsible_person.strip()
-            item.tested_at = datetime.now(timezone.utc)
+            item.tested_at = datetime.now(UTC)
             updated = items.update(item)
 
             if checklist is not None:
@@ -293,7 +293,7 @@ class ChecklistService:
                 )
             checklist.status = ChecklistStatus.SIGNED_OFF.value
             checklist.signed_off_by = signed_off_by
-            checklist.signed_off_at = datetime.now(timezone.utc)
+            checklist.signed_off_at = datetime.now(UTC)
             updated = checklists.update(checklist)
             repo.AuditLogRepository(session).add(
                 entities.AuditLog(

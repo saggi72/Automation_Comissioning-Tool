@@ -401,7 +401,7 @@ class ProjectService:
         with self._session_factory() as session:
             projects = {p.id: p for p in repo.ProjectRepository(session).list_all()}
             plants = {p.id: p for p in repo.PlantRepository(session).list_all()}
-            lines = {l.id: l for l in repo.ProductionLineRepository(session).list_all()}
+            lines = {row.id: row for row in repo.ProductionLineRepository(session).list_all()}
             machines = {m.id: m for m in repo.MachineRepository(session).list_all()}
             for station in repo.StationRepository(session).list_all():
                 machine = machines.get(station.machine_id)

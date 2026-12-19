@@ -176,7 +176,7 @@ class ProductionPage(QWidget):
             return
         try:
             result = self._service.import_production_data(machine_id, path)
-        except Exception as error:  # noqa: BLE001 - surface unexpected errors
+        except Exception as error:
             QMessageBox.critical(self, "Import", str(error))
             return
         message = f"Imported {result.created} record(s)."
@@ -196,7 +196,7 @@ class ProductionPage(QWidget):
             return
         try:
             result = self._service.import_downtime_events(machine_id, path)
-        except Exception as error:  # noqa: BLE001
+        except Exception as error:
             QMessageBox.critical(self, "Import", str(error))
             return
         message = f"Imported {result.created} event(s)."

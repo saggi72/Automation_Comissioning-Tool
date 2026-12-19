@@ -153,7 +153,7 @@ def test_add_custom_item(checklist_service):
 
 
 def test_writes_audit_log(checklist_service, service):
-    checklist = checklist_service.create_checklist("FAT", ChecklistType.FAT.value)
+    checklist_service.create_checklist("FAT", ChecklistType.FAT.value)
     logs = service.recent_audit_logs()
     assert any(log.action == "CREATE" and log.entity_type == "Checklist" for log in logs)
 
