@@ -68,11 +68,16 @@ def test_default_registry_declares_protocols_honestly():
     registry = build_default_registry()
     adapters = registry.all()
     assert len(adapters) >= 4
-    for adapter in adapters:
-        assert adapter.info.capability == AdapterCapability.NOT_AVAILABLE
-        assert adapter.is_available() is False
     ids = {adapter.info.adapter_id for adapter in adapters}
     assert {"modbus_tcp", "modbus_rtu", "opc_ua", "mqtt"} <= ids
+    # Implemented adapters report IMPLEMENTED; the rest stay NOT_AVAILABLE.
+    implemented = {"modbus_tcp", "mqtt"}
+    for adapter in adapters:
+        if adapter.info.adapter_id in implemented:
+            assert adapter.info.capability == AdapterCapability.IMPLEMENTED
+        else:
+            assert adapter.info.capability == AdapterCapability.NOT_AVAILABLE
+            assert adapter.is_available() is False
 
 
 def test_registry_get():

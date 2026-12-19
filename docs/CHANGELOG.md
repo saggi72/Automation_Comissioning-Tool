@@ -1,5 +1,28 @@
 # AFET — Changelog
 
+## [M10 — Industrial Protocol Integration] — 2026-12-19
+
+### Added
+
+- **Adapter contract mở rộng** (`afet/domain/adapters.py`): `ConnectionState`, `AdapterError`, `DiagnosticEvent`, `ReadResult`; `ProtocolAdapter` ABC đầy đủ lifecycle (connect/disconnect/read/diagnostics/state).
+- **Modbus TCP adapter** (`afet/infrastructure/network/modbus_tcp.py`): read-only holding/input registers qua pymodbus, validate range (max 125), diagnostics events, hỗ trợ cả API `device_id` (pymodbus ≥3.10) và `slave` (cũ).
+- **MQTT adapter** (`afet/infrastructure/network/mqtt.py`): read-only subscriber qua paho-mqtt, subscribe + latest payload per topic, diagnostics events.
+- **Tests với simulator thật:**
+  - `tests/integration/test_modbus_adapter.py` — 9 tests với pymodbus server trong thread (đọc holding/input registers, lỗi kết nối, range validation, diagnostics).
+  - `tests/integration/test_mqtt_adapter.py` — 8 tests với amqtt broker trong thread (subscribe + nhận message, lỗi kết nối, diagnostics).
+- `pymodbus>=3.10`, `paho-mqtt>=2.0` trong `requirements.txt`.
+
+### Changed
+
+- Registry: `modbus_tcp` và `mqtt` chuyển từ `NOT_AVAILABLE` → `IMPLEMENTED`; `modbus_rtu`, `opc_ua`, `profinet`, `ethernet_ip` vẫn `NOT_AVAILABLE` (trung thực).
+- Tests cũ cập nhật để phản ánh trạng thái capability mới.
+
+### Verified
+
+- 284/284 tests pass (bao gồm 17 tests adapter mới).
+- `ruff check`: All checks passed.
+- **Lưu ý:** kết quả adapter là với **simulator** (pymodbus server / amqtt broker) — chưa phải phần cứng thật. Real hardware validation: NOT_VERIFIED.
+
 ## [M09 — CI/CD & Release Engineering] — 2026-12-19
 
 ### Added

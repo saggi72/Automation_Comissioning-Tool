@@ -138,6 +138,13 @@ Code returns: 0/3
 - tests\integration\test_checklist_service.py
 - tests\integration\test_repositories.py
 - requirements.txt
+- afet\domain\adapters.py
+- afet\infrastructure\network\modbus_tcp.py
+- tests\integration\test_modbus_adapter.py
+- afet\infrastructure\network\mqtt.py
+- tests\integration\test_mqtt_adapter.py
+- tests\unit\test_network.py
+- tests\integration\test_network_service.py
 
 ## Security
 None

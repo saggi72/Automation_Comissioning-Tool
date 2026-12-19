@@ -1,5 +1,52 @@
 # AFET — Test Report
 
+## M10 — Industrial Protocol Integration (2026-12-19)
+
+### Kết quả
+
+| Loại test | Số lượng | Kết quả |
+|---|---|---|
+| Static checks (ruff) | — | PASS — All checks passed |
+| Unit tests | 87 | PASS |
+| Integration tests (bao gồm 17 adapter tests mới) | 174 | PASS |
+| UI smoke tests (pytest-qt, offscreen) | 23 | PASS |
+| **Tổng** | **284** | **PASS** |
+
+### Lệnh đã chạy
+
+```bash
+ruff check afet tests scripts
+# All checks passed!
+
+python -m pytest tests/ -q
+# 284 passed
+```
+
+### Phạm vi M10 — Industrial Protocol Integration
+
+- **Adapter contract** (`afet/domain/adapters.py`): metadata, connection lifecycle (`ConnectionState`), read-only operations (`ReadResult`), diagnostic events (`DiagnosticEvent`), error handling (`AdapterError`), connection status, test interface.
+- **Modbus TCP** (`afet/infrastructure/network/modbus_tcp.py`): read-only holding/input registers; validate range 1..125; diagnostics; tương thích pymodbus cũ/mới.
+- **MQTT** (`afet/infrastructure/network/mqtt.py`): read-only subscriber; subscribe + latest payload; diagnostics.
+- **Simulator tests:**
+  - Modbus: pymodbus server trong thread — 9 tests (đọc registers, lỗi kết nối, range validation, diagnostics, registry).
+  - MQTT: amqtt broker trong thread — 8 tests (subscribe + message, lỗi kết nối, diagnostics, registry).
+
+### Quality Gate M10
+
+| Hạng mục | Trạng thái |
+|---|---|
+| Static checks | PASS |
+| Unit tests | PASS |
+| Integration tests | PASS |
+| Regression tests | PASS |
+| UI smoke tests | PASS |
+| Database migration tests | NOT_APPLICABLE — không đổi schema |
+| Packaging validation | NOT_VERIFIED — pymodbus/paho-mqtt chưa verify trong bản build PyInstaller |
+| Documentation update | PASS |
+| **Real hardware validation** | **NOT_VERIFIED** — chỉ test với simulator; chưa có thiết bị thật |
+| OPC UA adapter | NOT_AVAILABLE — stage tiếp theo |
+| Modbus RTU / PROFINET / EtherNet/IP | NOT_AVAILABLE — chưa triển khai |
+
 ## M09 — CI/CD & Release Engineering (2026-12-19)
 
 ### Kết quả

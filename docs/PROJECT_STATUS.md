@@ -126,6 +126,23 @@ Repository là project khởi tạo trống. Toàn bộ AFET được xây dựn
 
 ---
 
+# Cập nhật M10 — Industrial Protocol Integration (post-v1.0.0, 2026-12-19)
+
+## Trạng thái: IMPLEMENTED (Modbus TCP + MQTT) — Quality Gate PASS (real hardware NOT_VERIFIED)
+
+| Hạng mục | Trạng thái | Ghi chú |
+|---|---|---|
+| Adapter contract | PASS | Lifecycle, capability, read-only ops, diagnostics, error handling |
+| Modbus TCP adapter | PASS (simulator) | Read-only holding/input registers; 9 tests với pymodbus server |
+| MQTT adapter | PASS (simulator) | Read-only subscriber; 8 tests với amqtt broker |
+| OPC UA | NOT_AVAILABLE | Stage tiếp theo |
+| Modbus RTU / PROFINET / EtherNet/IP | NOT_AVAILABLE | Chưa triển khai |
+| Real hardware validation | NOT_VERIFIED | Chưa có thiết bị thật |
+| Tests | PASS | 284/284 |
+| Static checks | PASS | ruff All checks passed |
+
+---
+
 # Cập nhật M09 — CI/CD & Release Engineering (post-v1.0.0, 2026-12-19)
 
 ## Trạng thái: IMPLEMENTED — Quality Gate PASS (workflow runtime NOT_VERIFIED)

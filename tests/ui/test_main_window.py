@@ -139,11 +139,14 @@ def test_network_page_shows_interfaces_and_adapters(window):
     page = main_window._pages["Network"]
     assert page._interfaces_table.rowCount() >= 1
     assert page._adapters_table.rowCount() >= 4
-    capability_column = [
-        page._adapters_table.item(row, 4).text()
+    capability_by_id = {
+        page._adapters_table.item(row, 0).text(): page._adapters_table.item(row, 4).text()
         for row in range(page._adapters_table.rowCount())
-    ]
-    assert all(value == "NOT_AVAILABLE" for value in capability_column)
+    }
+    # Implemented adapters report IMPLEMENTED; the rest stay NOT_AVAILABLE.
+    assert capability_by_id["modbus_tcp"] == "IMPLEMENTED"
+    assert capability_by_id["mqtt"] == "IMPLEMENTED"
+    assert capability_by_id["opc_ua"] == "NOT_AVAILABLE"
 
 
 def test_backup_page_shows_backups_and_versions(window, tmp_path):

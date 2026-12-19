@@ -75,10 +75,15 @@ def test_ping_series_aggregates(network_service):
     assert 0 <= result.loss_percent <= 100
 
 
-def test_list_adapters_reports_not_available(network_service):
+def test_list_adapters_reports_capabilities_honestly(network_service):
     adapters = network_service.list_adapters()
     assert len(adapters) >= 4
-    assert all(adapter.info.capability == AdapterCapability.NOT_AVAILABLE for adapter in adapters)
+    by_id = {adapter.info.adapter_id: adapter.info.capability for adapter in adapters}
+    # Implemented adapters report IMPLEMENTED; the rest stay NOT_AVAILABLE.
+    assert by_id["modbus_tcp"] == AdapterCapability.IMPLEMENTED
+    assert by_id["mqtt"] == AdapterCapability.IMPLEMENTED
+    assert by_id["opc_ua"] == AdapterCapability.NOT_AVAILABLE
+    assert by_id["modbus_rtu"] == AdapterCapability.NOT_AVAILABLE
 
 
 # -- regression tests after independent review ---------------------------------

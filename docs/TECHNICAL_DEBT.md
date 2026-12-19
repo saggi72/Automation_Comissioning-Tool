@@ -9,7 +9,7 @@ Cập nhật sau audit post-v1.0.0 (2026-12-19). Trạng thái được **xác m
 | TD-003 | Chưa có CI/CD | Thấp | **RESOLVED (M09)** — GitHub Actions CI + Release workflows | — |
 | TD-004 | Chưa có packaging | — | **RESOLVED (M07)** — `afet.spec`, `dist/AFET/AFET.exe` | — |
 | TD-005 | UI chỉ tiếng Anh, chưa i18n | Thấp | **CONFIRMED** — chuỗi UI hardcode tiếng Anh | Ngoài roadmap hiện tại |
-| TD-006 | Chưa có protocol adapter thực tế | Cao | **CONFIRMED** — 6 adapter khai báo `NOT_AVAILABLE` trong `afet/domain/adapters.py` | M10 — Modbus TCP → OPC UA → MQTT |
+| TD-006 | Chưa có protocol adapter thực tế | Cao | **PARTIALLY RESOLVED (M10)** — Modbus TCP + MQTT đã triển khai read-only với simulator tests; OPC UA/Modbus RTU/PROFINET/EtherNet/IP vẫn `NOT_AVAILABLE`; real hardware NOT_VERIFIED | Stage tiếp: OPC UA |
 | TD-007 | Production Analyzer + Knowledge Base là placeholder | — | **RESOLVED (commit `e7a15ef`)** — cả 2 module đã triển khai đầy đủ với tests | M11 — verify & bổ sung workflow |
 | TD-008 | Timestamp tz-aware vs naive không nhất quán | Trung bình | **CONFIRMED** — `utcnow()` trả tz-aware nhưng cột `DateTime` naive; reload trả naive | M08 — TypeDecorator UTC |
 | TD-009 | Tree refresh N+1 queries | Thấp | **CONFIRMED** — `_refresh_explorer` query theo từng cấp/cây cha | M12 — lazy loading + benchmark |
