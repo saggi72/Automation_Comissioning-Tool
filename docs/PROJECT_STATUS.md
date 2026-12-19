@@ -139,7 +139,7 @@ Repository là project khởi tạo trống. Toàn bộ AFET được xây dựn
 | Real hardware validation | NOT_VERIFIED | Chưa có thiết bị thật |
 | Tests | PASS | 298/298 |
 | Static checks | PASS | ruff All checks passed |
-| CI runtime trên GitHub | PASS | 4/4 CI runs success (ruff + pytest + pip-audit, windows-latest) |
+| CI runtime trên GitHub | PASS | 6/6 CI runs success (ruff + pytest + pip-audit, windows-latest) |
 
 ---
 
@@ -150,7 +150,7 @@ Repository là project khởi tạo trống. Toàn bộ AFET được xây dựn
 | Hạng mục | Trạng thái | Ghi chú |
 |---|---|---|
 | TD-009 Query optimization | PASS | `hierarchy_snapshot()` — 6 queries cố định; benchmark xác nhận |
-| TD-010 Installer script | PASS (script) | `scripts/installer.iss`; build NOT_VERIFIED (chưa cài Inno Setup) |
+| TD-010 Installer script | PASS | `scripts/installer.iss` — build verified: `dist/installer/AFET-1.1.0-setup.exe` (47 MB) |
 | TD-010 Code signing prep | PASS (docs) | signtool commands trong release checklist; chưa có chứng chỉ |
 | TD-010 Update architecture | PASS (docs) | Manual update, không auto-update âm thầm |
 | Tests | PASS | 289/289 |

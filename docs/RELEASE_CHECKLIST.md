@@ -79,7 +79,7 @@ Không triển khai cơ chế tự thay file ứng dụng mà không có xác nh
 | App smoke | PASS | exit 0, offscreen |
 | Build PyInstaller | PASS | dist/AFET/AFET.exe — chạy ổn định, migrations 0001→0007 OK |
 | CI/CD | PASS (config) | GitHub Actions CI + Release workflows; runtime NOT_VERIFIED |
-| Installer script | PASS (script) | `scripts/installer.iss`; build installer NOT_VERIFIED (chưa cài Inno Setup) |
+| Installer script | PASS | `scripts/installer.iss` — build verified: `dist/installer/AFET-1.1.0-setup.exe` (47 MB) |
 | Code signing | NOT_APPLICABLE | Chưa có chứng chỉ doanh nghiệp |
 | Security audit thủ công | PASS | `docs/SECURITY_REVIEW.md` — 0 Critical/High |
 | Security Review (ANBM chính thức) | NOT_VERIFIED | Cần chạy /security-review trong môi trường có Sandbox |

@@ -18,6 +18,11 @@
 - 298/298 tests pass (bao gồm 9 OPC UA tests mới); ruff clean.
 - **Lưu ý:** kết quả với **simulator** (asyncua server) — real hardware NOT_VERIFIED.
 
+### Installer build verified (TD-010)
+
+- PyInstaller rebuild với OPC UA: `dist/AFET/AFET.exe` chạy ổn định, migrations 0001→0007 OK.
+- Inno Setup build: `dist/installer/AFET-1.1.0-setup.exe` (47 MB) — compile thành công.
+
 ## [M12 — Performance & Distribution] — 2026-12-19
 
 ### Added

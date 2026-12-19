@@ -43,10 +43,9 @@ python -m pytest tests/ -q
 
 | Run | Kết quả |
 |---|---|
-| CI runs #1–#4 | **success** (ruff + pytest + pip-audit trên windows-latest) |
-| CI run #5 (OPC UA commit) | in_progress tại thời điểm ghi nhận |
+| CI runs #1–#6 | **success** (ruff + pytest + pip-audit trên windows-latest) |
 
-TD-003 (CI/CD) chuyển từ "runtime NOT_VERIFIED" → **RESOLVED** với bằng chứng 4/4 runs success.
+TD-003 (CI/CD) chuyển từ "runtime NOT_VERIFIED" → **RESOLVED** với bằng chứng 6/6 runs success.
 
 ## M12 — Performance & Distribution (2026-12-19)
 
