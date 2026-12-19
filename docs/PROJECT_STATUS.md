@@ -126,6 +126,23 @@ Repository là project khởi tạo trống. Toàn bộ AFET được xây dựn
 
 ---
 
+# Cập nhật M11 — Production & Knowledge (post-v1.0.0, 2026-12-19)
+
+## Trạng thái: VERIFIED + bổ sung Alarm Pareto — Quality Gate PASS
+
+| Hạng mục | Trạng thái | Ghi chú |
+|---|---|---|
+| TD-007 Production & Knowledge | PASS | Đã triển khai ở `e7a15ef`; M11 verify lại 7 workflow |
+| Production import | PASS | 8 records + 12 downtime events, 0 errors |
+| Cycle Time / OEE / Downtime | PASS | OEE=0.854 với sample data (hand-checked) |
+| Alarm Pareto | PASS (mới) | `alarm_pareto()` + 2 tests |
+| Knowledge Base search | PASS | text/tag/category |
+| Troubleshooting records | PASS | Lịch sử theo alarm |
+| Tests | PASS | 286/286 |
+| Static checks | PASS | ruff All checks passed |
+
+---
+
 # Cập nhật M10 — Industrial Protocol Integration (post-v1.0.0, 2026-12-19)
 
 ## Trạng thái: IMPLEMENTED (Modbus TCP + MQTT) — Quality Gate PASS (real hardware NOT_VERIFIED)

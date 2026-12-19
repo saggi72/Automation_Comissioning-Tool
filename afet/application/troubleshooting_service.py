@@ -146,6 +146,28 @@ class TroubleshootingService:
         with self._session_factory() as session:
             return repo.AlarmRepository(session).get(alarm_id)
 
+    def alarm_pareto(
+        self,
+        machine_id: int | None = None,
+        device_id: int | None = None,
+    ) -> list[tuple[str, int]]:
+        """Alarm frequency grouped by alarm code, sorted descending (Pareto).
+
+        Counts troubleshooting records per alarm code: each record is one
+        occurrence of that alarm.
+        """
+        with self._session_factory() as session:
+            alarms = repo.AlarmRepository(session).search(
+                machine_id=machine_id, device_id=device_id
+            )
+            records = repo.TroubleshootingRecordRepository(session)
+            counts: dict[str, int] = {}
+            for alarm in alarms:
+                occurrences = len(records.list_for_alarm(alarm.id))
+                if occurrences:
+                    counts[alarm.alarm_code] = counts.get(alarm.alarm_code, 0) + occurrences
+        return sorted(counts.items(), key=lambda item: item[1], reverse=True)
+
     # -- records ---------------------------------------------------------
     def add_record(
         self,

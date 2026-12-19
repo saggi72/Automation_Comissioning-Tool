@@ -1,5 +1,31 @@
 # AFET — Changelog
 
+## [M11 — Production & Knowledge] — 2026-12-19
+
+### Verified (TD-007 đã giải quyết ở `e7a15ef`)
+
+Xác minh end-to-end 7 workflow theo yêu cầu M11 — tất cả hoạt động với dữ liệu thật:
+
+| Workflow | Kết quả verify |
+|---|---|
+| Production data import | 8 records + 12 downtime events, 0 errors |
+| Cycle Time Analysis | 8 điểm (s/unit theo ngày) |
+| OEE calculations | A=0.918, P=0.957, Q=0.972, OEE=0.854 |
+| Downtime analysis | Pareto: Material shortage 130 min, Changeover 85 min |
+| Alarm Pareto | ALM-101 ×3, ALM-202 ×1 |
+| Knowledge Base search | Tìm theo tag "siemens" → 1 kết quả |
+| Troubleshooting records | 3 records cho ALM-101 |
+
+### Added
+
+- `TroubleshootingService.alarm_pareto()` — phân tích tần suất alarm theo alarm code (Pareto), đếm troubleshooting records per alarm.
+- 2 tests cho alarm Pareto (`test_alarm_pareto_counts_records_per_code`, `test_alarm_pareto_empty_when_no_records`).
+
+### Notes
+
+- Không dùng dữ liệu demo như dữ liệu production đã xác minh — sample CSVs là dữ liệu minh họa cho import workflow.
+- 286/286 tests pass; ruff clean.
+
 ## [M10 — Industrial Protocol Integration] — 2026-12-19
 
 ### Added

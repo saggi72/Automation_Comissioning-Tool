@@ -145,6 +145,8 @@ Code returns: 0/3
 - tests\integration\test_mqtt_adapter.py
 - tests\unit\test_network.py
 - tests\integration\test_network_service.py
+- afet\application\troubleshooting_service.py
+- tests\integration\test_troubleshooting_service.py
 
 ## Security
 None

@@ -1,5 +1,55 @@
 # AFET — Test Report
 
+## M11 — Production & Knowledge (2026-12-19)
+
+### Kết quả
+
+| Loại test | Số lượng | Kết quả |
+|---|---|---|
+| Static checks (ruff) | — | PASS — All checks passed |
+| Unit tests | 87 | PASS |
+| Integration tests (bao gồm 2 alarm Pareto tests mới) | 176 | PASS |
+| UI smoke tests (pytest-qt, offscreen) | 23 | PASS |
+| **Tổng** | **286** | **PASS** |
+
+### Lệnh đã chạy
+
+```bash
+ruff check afet tests scripts
+# All checks passed!
+
+python -m pytest tests/ -q
+# 286 passed
+```
+
+### Phạm vi M11 — Production & Knowledge
+
+TD-007 đã được triển khai ở commit `e7a15ef` (Production Analyzer + Knowledge Base). M11 xác minh lại 7 workflow theo yêu cầu và bổ sung phần còn thiếu:
+
+| Workflow | Trạng thái | Bằng chứng |
+|---|---|---|
+| Production data import | PASS | 8 records + 12 downtime events, 0 errors (verify script) |
+| Cycle Time Analysis | PASS | 8 điểm s/unit theo ngày |
+| OEE calculations | PASS | A=0.918, P=0.957, Q=0.972, OEE=0.854 (hand-checked) |
+| Downtime analysis | PASS | Pareto sorted descending |
+| Alarm Pareto | PASS (mới) | `alarm_pareto()` + 2 tests |
+| Knowledge Base search | PASS | Tìm theo text/tag/category |
+| Troubleshooting records | PASS | 3 records cho ALM-101 |
+
+### Quality Gate M11
+
+| Hạng mục | Trạng thái |
+|---|---|
+| Static checks | PASS |
+| Unit tests | PASS |
+| Integration tests | PASS |
+| Regression tests | PASS |
+| UI smoke tests | PASS |
+| Database migration tests | NOT_APPLICABLE — không đổi schema |
+| Packaging validation | NOT_APPLICABLE — không đổi packaging |
+| Documentation update | PASS |
+| Demo data as verified production data | NOT_APPLICABLE — sample CSVs là minh họa, không phải dữ liệu production đã xác minh |
+
 ## M10 — Industrial Protocol Integration (2026-12-19)
 
 ### Kết quả

@@ -145,3 +145,31 @@ def test_export_record_counts_single_query(troubleshooting, tmp_path):
     with export_path.open(encoding="utf-8-sig", newline="") as handle:
         rows = list(csv.DictReader(handle))
     assert rows[0]["Records"] == "2"
+
+
+def test_alarm_pareto_counts_records_per_code(troubleshooting):
+    from afet.domain.entities import Alarm
+
+    alarm_a = troubleshooting.create_alarm(
+        Alarm(alarm_code="ALM-101", description="Overheat", severity="CRITICAL")
+    )
+    alarm_b = troubleshooting.create_alarm(
+        Alarm(alarm_code="ALM-202", description="Sensor fault", severity="WARNING")
+    )
+    # ALM-101 occurs 3 times, ALM-202 once
+    for _ in range(3):
+        troubleshooting.add_record(alarm_a.id, notes="reset")
+    troubleshooting.add_record(alarm_b.id, notes="replace sensor")
+
+    pareto = troubleshooting.alarm_pareto()
+    assert pareto[0] == ("ALM-101", 3)
+    assert pareto[1] == ("ALM-202", 1)
+
+
+def test_alarm_pareto_empty_when_no_records(troubleshooting):
+    from afet.domain.entities import Alarm
+
+    troubleshooting.create_alarm(
+        Alarm(alarm_code="ALM-303", description="No records yet", severity="INFO")
+    )
+    assert troubleshooting.alarm_pareto() == []
