@@ -39,6 +39,15 @@ python -m pytest tests/ -q
 | **Real hardware validation** | **NOT_VERIFIED** — chỉ test với simulator |
 | Modbus RTU / PROFINET / EtherNet/IP | NOT_AVAILABLE — chưa triển khai |
 
+### CI trên GitHub — runtime verified
+
+| Run | Kết quả |
+|---|---|
+| CI runs #1–#4 | **success** (ruff + pytest + pip-audit trên windows-latest) |
+| CI run #5 (OPC UA commit) | in_progress tại thời điểm ghi nhận |
+
+TD-003 (CI/CD) chuyển từ "runtime NOT_VERIFIED" → **RESOLVED** với bằng chứng 4/4 runs success.
+
 ## M12 — Performance & Distribution (2026-12-19)
 
 ### Kết quả

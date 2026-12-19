@@ -139,6 +139,7 @@ Repository là project khởi tạo trống. Toàn bộ AFET được xây dựn
 | Real hardware validation | NOT_VERIFIED | Chưa có thiết bị thật |
 | Tests | PASS | 298/298 |
 | Static checks | PASS | ruff All checks passed |
+| CI runtime trên GitHub | PASS | 4/4 CI runs success (ruff + pytest + pip-audit, windows-latest) |
 
 ---
 
