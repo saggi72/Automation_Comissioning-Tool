@@ -20,10 +20,84 @@ Stage: spec
 - [ ] 10. Docs update + commit. Files: `docs/PROJECT_STATUS.md`, `CHANGELOG.md`, `TEST_REPORT.md`, `NEXT_STEPS.md`.
 
 ## Last test
-None
+Verdict: pass
+- `.venv/Scripts/python.exe -m pytest tests/integration/test_production_service.py tests/integration/test_knowledge_service.py -q 2>&1 | tail -8` → exit 0
+- `tail -30 tests/ui/test_main_window.py` → exit 0
+- `cat >> tests/ui/test_main_window.py << 'PYEOF'
+
+
+def test_production_page_shows_oee_after_import(window, tmp_path):
+    main_window, service, _ = window
+    project = service.create_project("P")
+    p…` → exit 0
+- `.venv/Scripts/python.exe -m pytest tests/ -q 2>&1 | tail -6` → exit 0
+- `AFET_DATA_DIR="C:/Users/sangnm5/AppData/Local/Temp/vitacode/user-default/sessions/ses_d7b3e1513ffeAzPYDtr433NnVy/scratchpad/afet_m08_smoke" QT_QPA_PLATFORM=offscreen .venv/Scripts/python.exe -c "
+impo…` → exit 0
+- `git add -A && git status --short | head -25` → exit 0
+- `git commit -m "$(cat <<'EOF'
+feat: add production analyzer and knowledge base modules
+
+Replaces the last two placeholder areas with working modules.
+
+Production Analyzer imports production and downtim…` → exit 0
+- `git show e7a15ef --stat` → exit 0
+- `git status --short && git log --oneline -3` → exit 0
+- `ls tests/unit tests/integration tests/ui samples 2>/dev/null` → exit 0
+- `grep -n "openpyxl" pyproject.toml requirements*.txt 2>/dev/null; grep -n "documents_dir" afet/config.py` → exit 0
+- `git show 3e35b13 --stat` → exit 0
+- `grep -n "def _read_rows" -A 40 afet/application/io_service.py | head -80` → exit 0
+- `grep -rn "recent_audit_logs" afet/ | head -10` → exit 0
+- `python -m pytest tests/ -q 2>&1 | tail -15` → exit 0
+- `ls -d .venv venv env 2>/dev/null; ls .venv/Scripts/python.exe 2>/dev/null; cat pytest.ini pyproject.toml 2>/dev/null | head -40` → exit 0
+- `.venv/Scripts/python.exe -m pytest tests/ -q 2>&1 | tail -8` → exit 0
+- `grep -n "created_at" afet/infrastructure/db/migrations/versions/0006_checklists.py | head -5; grep -n "server_default" afet/infrastructure/db/migrations/versions/0006_checklists.py | head -5` → exit 0
+- `.venv/Scripts/python.exe "C:/Users/sangnm5/AppData/Local/Temp/vitacode/user-default/sessions/ses_d7b3e1513ffeAzPYDtr433NnVy/scratchpad/check_excel_date.py" 2>&1 | tail -20` → exit 0
+- `.venv/Scripts/python.exe -c "
+from pathlib import Path
+print('name of ..:', repr(Path('..').name))
+print('name of /tmp/..:', repr(Path('/tmp/..').name))
+import shutil, tempfile, os
+d = Path(tempfile.m…` → exit 0
+- `git show e7a15ef -- docs/PROJECT_STATUS.md docs/NEXT_STEPS.md | head -80` → exit 0
+- `git show e7a15ef -- docs/CHANGELOG.md | head -40; grep -rn "placeholder" afet/ --include=*.py | grep -v __pycache__` → exit 0
+- `.venv/Scripts/python.exe "C:/Users/sangnm5/AppData/Local/Temp/vitacode/user-default/sessions/ses_d7b3e1513ffeAzPYDtr433NnVy/scratchpad/boot_check.py" 2>&1 | tail -5` → exit 0
+- `.venv/Scripts/python.exe "C:/Users/sangnm5/AppData/Local/Temp/vitacode/user-default/sessions/ses_d7b3e1513ffeAzPYDtr433NnVy/scratchpad/check_more.py" 2>&1 | tail -8` → exit 0
+- `.venv/Scripts/python.exe -c "
+import logging, sys, tempfile
+from pathlib import Path
+sys.path.insert(0, r'C:\Users\sangnm5\PycharmProjects\MasterTool')
+from afet.application.production_service import …` → exit 0
+- `grep -c "def test_" tests/unit/*.py tests/integration/*.py tests/ui/*.py | awk -F: '{s+=$2; print} END {print "TOTAL", s}'` → exit 0
+- `git show e7a15ef -- afet/ui/main_window.py | head -60` → exit 0
+- `.venv/Scripts/python.exe -m pytest tests/ -q --collect-only 2>&1 | tail -3; .venv/Scripts/python.exe -m pytest tests/integration/test_production_service.py tests/integration/test_knowledge_service.py …` → exit 0
+- `.venv/Scripts/python.exe -m pytest tests/unit -q --collect-only 2>&1 | tail -1; .venv/Scripts/python.exe -m pytest tests/integration -q --collect-only 2>&1 | tail -1; .venv/Scripts/python.exe -m pytes…` → exit 0
+- `.venv/Scripts/python.exe -c "
+import logging, sys, tempfile
+from pathlib import Path
+sys.path.insert(0, r'C:\Users\sangnm5\PycharmProjects\MasterTool')
+from afet.application.production_service import …` → exit 0
+- `grep -n "openpyxl\|hiddenimports\|collect" afet.spec 2>/dev/null | head -20; echo ---; cat requirements.txt` → exit 0
+- `.venv/Scripts/python.exe "C:/Users/sangnm5/AppData/Local/Temp/vitacode/user-default/sessions/ses_d7b3e1513ffeAzPYDtr433NnVy/scratchpad/check_stale_details.py" 2>&1 | tail -5` → exit 0
+- `grep -n "PLACEHOLDERS" afet/ui/main_window.py; grep -rn "from afet.ui.pages.placeholder\|import placeholder" afet/ tests/ --include=*.py | grep -v __pycache__; echo "---"; grep -n "def test_" tests/in…` → exit 0
+- `cat >> tests/integration/test_production_service.py << 'PYEOF'
+
+
+def test_import_excel_with_real_date_cells(production_service, machine, tmp_path):
+    """Excel date cells must become ISO dates, not d…` → exit 0
+- `git rm afet/ui/pages/placeholder.py --quiet && echo "REMOVED"` → exit 0
+- `.venv/Scripts/python.exe -m pytest tests/ -q 2>&1 | tail -4` → exit 0
+- `.venv/Scripts/python.exe -m pytest tests/unit -q 2>&1 | tail -1 && .venv/Scripts/python.exe -m pytest tests/integration -q 2>&1 | tail -1 && .venv/Scripts/python.exe -m pytest tests/ui -q 2>&1 | tail …` → exit 0
+- `AFET_DATA_DIR="C:/Users/sangnm5/AppData/Local/Temp/vitacode/user-default/sessions/ses_d7b3e1513ffeAzPYDtr433NnVy/scratchpad/afet_m08_smoke2" QT_QPA_PLATFORM=offscreen .venv/Scripts/python.exe -c "
+imp…` → exit 0
+- `git add -A && git commit -m "$(cat <<'EOF'
+fix: normalize Excel date cells and polish production/knowledge UI
+
+openpyxl returns datetime objects for date-formatted cells; str() on
+them produced "2026-…` → exit 0
 
 ## Last review
-None
+Verdict: pass
+Child session: ses_d75ea3a02ffe275ZiAtvnE4Oml
 
 Code returns: 0/3
 
@@ -50,6 +124,7 @@ Code returns: 0/3
 - docs\CHANGELOG.md
 - docs\PROJECT_STATUS.md
 - docs\NEXT_STEPS.md
+- afet\ui\theme\theme.py
 
 ## Security
 None
