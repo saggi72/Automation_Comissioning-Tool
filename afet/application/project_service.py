@@ -28,6 +28,18 @@ class DashboardStats:
     devices: int = 0
 
 
+@dataclass
+class HierarchySnapshot:
+    """All hierarchy rows loaded in one pass (six queries total)."""
+
+    projects: list[entities.Project]
+    plants: list[entities.Plant]
+    lines: list[entities.ProductionLine]
+    machines: list[entities.Machine]
+    stations: list[entities.Station]
+    devices: list[entities.Device]
+
+
 class ProjectService:
     """Use cases for the project/machine hierarchy."""
 
@@ -417,3 +429,19 @@ class ProjectService:
                 ]
                 paths.append((station.id, " / ".join(parts)))
         return paths
+
+    def hierarchy_snapshot(self) -> HierarchySnapshot:
+        """Load the whole plant hierarchy in six queries (one per table).
+
+        Replaces the per-parent N+1 pattern used by the Project Explorer.
+        """
+        with self._session_factory() as session:
+            snapshot = HierarchySnapshot(
+                projects=repo.ProjectRepository(session).list_all(),
+                plants=repo.PlantRepository(session).list_all(),
+                lines=repo.ProductionLineRepository(session).list_all(),
+                machines=repo.MachineRepository(session).list_all(),
+                stations=repo.StationRepository(session).list_all(),
+                devices=repo.DeviceRepository(session).list_all(),
+            )
+        return snapshot

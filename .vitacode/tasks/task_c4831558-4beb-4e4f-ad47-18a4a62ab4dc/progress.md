@@ -147,6 +147,9 @@ Code returns: 0/3
 - tests\integration\test_network_service.py
 - afet\application\troubleshooting_service.py
 - tests\integration\test_troubleshooting_service.py
+- tests\integration\test_performance.py
+- scripts\installer.iss
+- docs\RELEASE_CHECKLIST.md
 
 ## Security
 None

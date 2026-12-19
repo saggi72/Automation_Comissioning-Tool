@@ -328,33 +328,49 @@ class MainWindow(QMainWindow):
 
     def _refresh_explorer(self) -> None:
         self._explorer.clear()
-        projects = self._service.list_projects()
-        if not projects:
+        snapshot = self._service.hierarchy_snapshot()
+        if not snapshot.projects:
             empty = QTreeWidgetItem(["No projects yet — open Project Manager"])
             empty.setData(0, Qt.ItemDataRole.UserRole, "empty")
             self._explorer.addTopLevelItem(empty)
             return
-        for project in projects:
+        plants_by_project: dict[int, list] = {}
+        for plant in snapshot.plants:
+            plants_by_project.setdefault(plant.project_id, []).append(plant)
+        lines_by_plant: dict[int, list] = {}
+        for line in snapshot.lines:
+            lines_by_plant.setdefault(line.plant_id, []).append(line)
+        machines_by_line: dict[int, list] = {}
+        for machine in snapshot.machines:
+            machines_by_line.setdefault(machine.line_id, []).append(machine)
+        stations_by_machine: dict[int, list] = {}
+        for station in snapshot.stations:
+            stations_by_machine.setdefault(station.machine_id, []).append(station)
+        devices_by_station: dict[int, list] = {}
+        for device in snapshot.devices:
+            devices_by_station.setdefault(device.station_id, []).append(device)
+
+        for project in snapshot.projects:
             project_item = QTreeWidgetItem([project.name])
             project_item.setIcon(0, qta.icon("fa5s.sitemap", color=PALETTE.accent))
             self._explorer.addTopLevelItem(project_item)
-            for plant in self._service.list_plants(project.id):
+            for plant in plants_by_project.get(project.id, []):
                 plant_item = QTreeWidgetItem([plant.name])
                 plant_item.setIcon(0, qta.icon("fa5s.industry", color=PALETTE.text_dim))
                 project_item.addChild(plant_item)
-                for line in self._service.list_lines(plant.id):
+                for line in lines_by_plant.get(plant.id, []):
                     line_item = QTreeWidgetItem([line.name])
                     line_item.setIcon(0, qta.icon("fa5s.stream", color=PALETTE.text_dim))
                     plant_item.addChild(line_item)
-                    for machine in self._service.list_machines(line.id):
+                    for machine in machines_by_line.get(line.id, []):
                         machine_item = QTreeWidgetItem([machine.name])
                         machine_item.setIcon(0, qta.icon("fa5s.cogs", color=PALETTE.text_dim))
                         line_item.addChild(machine_item)
-                        for station in self._service.list_stations(machine.id):
+                        for station in stations_by_machine.get(machine.id, []):
                             station_item = QTreeWidgetItem([station.name])
                             station_item.setIcon(0, qta.icon("fa5s.th", color=PALETTE.text_dim))
                             machine_item.addChild(station_item)
-                            for device in self._service.list_devices(station.id):
+                            for device in devices_by_station.get(station.id, []):
                                 device_item = QTreeWidgetItem([f"{device.device_id} — {device.name}"])
                                 device_item.setIcon(0, qta.icon("fa5s.microchip", color=PALETTE.green))
                                 device_item.setData(0, Qt.ItemDataRole.UserRole, "device")

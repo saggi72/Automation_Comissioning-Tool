@@ -4,20 +4,23 @@ Quy trình phát hành cho từng phiên bản AFET. Đánh dấu PASS/FAIL/NOT_
 
 ## 1. Chuẩn bị
 
-- [ ] Version bump trong `afet/__init__.py` (`__version__`).
+- [ ] Version bump trong `afet/__init__.py` (`__version__`) và `scripts/installer.iss` (`AppVersion`).
 - [ ] Cập nhật `docs/CHANGELOG.md` với mọi thay đổi.
 - [ ] Cập nhật `docs/PROJECT_STATUS.md` và `docs/TEST_REPORT.md`.
 - [ ] Kiểm tra `requirements.txt` đầy đủ (không thiếu dependency nào đã dùng).
 
 ## 2. Kiểm thử
 
+- [ ] `ruff check afet tests scripts` — All checks passed.
 - [ ] `python -m pytest tests/ -q` — toàn bộ PASS.
+- [ ] `pip-audit -r requirements.txt` — không có lỗ hổng đã biết.
 - [ ] App smoke: `python main.py` mở main window, điều hướng đủ 14 khu vực.
 - [ ] Tạo dữ liệu mẫu → restart → dữ liệu persist.
 - [ ] Import I/O CSV mẫu → record test → export.
 - [ ] Tạo checklist → điền kết quả → sign-off.
 - [ ] Xuất báo cáo HTML/CSV/Excel/PDF.
 - [ ] Verify backup PASS; xóa file → MISSING.
+- [ ] Modbus TCP adapter đọc được từ simulator; MQTT nhận message từ broker.
 
 ## 3. Build
 
@@ -26,35 +29,58 @@ Quy trình phát hành cho từng phiên bản AFET. Đánh dấu PASS/FAIL/NOT_
 - [ ] `dist/AFET/AFET.exe` khởi chạy được trên máy sạch (không có Python).
 - [ ] Kiểm tra `dist/AFET/` chứa migrations + qtawesome data.
 
-## 4. Security Review
+## 4. Installer (TD-010)
+
+- [ ] Cài Inno Setup 6+.
+- [ ] `iscc scripts/installer.iss` — tạo `dist/installer/AFET-<version>-setup.exe`.
+- [ ] Cài thử installer trên máy sạch → chạy app từ Start Menu.
+- [ ] Uninstall → kiểm tra dữ liệu người dùng trong `%LOCALAPPDATA%\AFET` **không bị xóa**.
+
+## 5. Code signing (chuẩn bị — TD-010)
+
+- [ ] Có chứng chỉ code signing (PFX) do doanh nghiệp cấp.
+- [ ] Ký executable: `signtool sign /fd SHA256 /tr http://timestamp.digicert.com /td SHA256 /f <cert.pfx> /p <password> dist/AFET/AFET.exe`
+- [ ] Ký installer: cùng lệnh trên `dist/installer/AFET-<version>-setup.exe`.
+- [ ] Verify chữ ký: `signtool verify /pa /v <file>`.
+- [ ] Bật `SignTool=signtool` trong `scripts/installer.iss` sau khi cấu hình.
+
+## 6. Security Review
 
 - [ ] Chạy `/security-review` (hoặc `@security-review`) trên scope phát hành.
 - [ ] Không có Critical/Important chưa xử lý.
 - [ ] Kiểm tra: không log password/token; không hardcode đường dẫn cá nhân; input validation; formula injection sanitize; HTML escape.
 
-## 5. Phát hành
+## 7. Phát hành
 
-- [ ] Commit + tag (`git tag v1.0.0`).
-- [ ] Đóng gói `dist/AFET/` thành ZIP (hoặc installer — xem mục tương lai).
+- [ ] Commit + tag (`git tag v1.1.0`).
+- [ ] Push tag → GitHub Actions release workflow tự động build + publish artifact.
+- [ ] Hoặc đóng gói thủ công `dist/AFET/` thành ZIP / installer.
 - [ ] Ghi release notes từ CHANGELOG.
 - [ ] Lưu trữ bản build + hash SHA-256 của file phát hành.
 
-## 6. Tương lai (chưa làm trong baseline)
+## 8. Update architecture (TD-010)
 
-- [ ] Code signing (chứng chỉ doanh nghiệp).
-- [ ] Installer MSI/Inno Setup.
-- [ ] Auto-update channel.
-- [ ] CI/CD tự động hóa build + test.
+AFET **không có auto-update âm thầm**. Quy trình cập nhật:
+
+1. Người dùng tải bản mới từ GitHub Releases (thủ công, có chủ đích).
+2. Cài đè bằng installer (giữ nguyên dữ liệu trong `%LOCALAPPDATA%\AFET`).
+3. Database migration tự động chạy khi khởi động (Alembic).
+4. Rollback: cài lại bản cũ; dữ liệu tương thích ngược (migrations chỉ thêm, không xóa cột).
+
+Không triển khai cơ chế tự thay file ứng dụng mà không có xác nhận của người dùng.
 
 ## Trạng thái phát hành hiện tại
 
 | Bước | Trạng thái | Ghi chú |
 |---|---|---|
-| Tests | PASS | 236/236 (sau fix bảo mật) |
+| Tests | PASS | 286/286 |
+| Static checks | PASS | ruff All checks passed |
+| Dependency audit | PASS | pip-audit: no known vulnerabilities |
 | App smoke | PASS | exit 0, offscreen |
-| Build PyInstaller | PASS | dist/AFET/AFET.exe — chạy ổn định, migrations 0001→0006 OK |
-| Commit baseline | PASS | `094a0e4` — 123 files, 15.269 dòng |
-| Tag v1.0.0 | PASS | Tag local trên master |
-| Security audit thủ công | PASS | `docs/SECURITY_AUDIT.md` — 0 Critical/High, 2 Minor đã sửa (`3e35b13`) |
+| Build PyInstaller | PASS | dist/AFET/AFET.exe — chạy ổn định, migrations 0001→0007 OK |
+| CI/CD | PASS (config) | GitHub Actions CI + Release workflows; runtime NOT_VERIFIED |
+| Installer script | PASS (script) | `scripts/installer.iss`; build installer NOT_VERIFIED (chưa cài Inno Setup) |
+| Code signing | NOT_APPLICABLE | Chưa có chứng chỉ doanh nghiệp |
+| Security audit thủ công | PASS | `docs/SECURITY_REVIEW.md` — 0 Critical/High |
 | Security Review (ANBM chính thức) | NOT_VERIFIED | Cần chạy /security-review trong môi trường có Sandbox |
-| Code signing | NOT_APPLICABLE | Baseline chưa ký số |
+| Real hardware validation (protocols) | NOT_VERIFIED | Modbus/MQTT chỉ test với simulator |

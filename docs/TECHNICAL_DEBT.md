@@ -12,8 +12,8 @@ Cập nhật sau audit post-v1.0.0 (2026-12-19). Trạng thái được **xác m
 | TD-006 | Chưa có protocol adapter thực tế | Cao | **PARTIALLY RESOLVED (M10)** — Modbus TCP + MQTT đã triển khai read-only với simulator tests; OPC UA/Modbus RTU/PROFINET/EtherNet/IP vẫn `NOT_AVAILABLE`; real hardware NOT_VERIFIED | Stage tiếp: OPC UA |
 | TD-007 | Production Analyzer + Knowledge Base là placeholder | — | **RESOLVED (commit `e7a15ef`)** — cả 2 module đã triển khai đầy đủ với tests; M11 verify lại 7 workflow + bổ sung Alarm Pareto | — |
 | TD-008 | Timestamp tz-aware vs naive không nhất quán | Trung bình | **CONFIRMED** — `utcnow()` trả tz-aware nhưng cột `DateTime` naive; reload trả naive | M08 — TypeDecorator UTC |
-| TD-009 | Tree refresh N+1 queries | Thấp | **CONFIRMED** — `_refresh_explorer` query theo từng cấp/cây cha | M12 — lazy loading + benchmark |
-| TD-010 | Code signing / MSI / auto-update | Thấp | **CONFIRMED** — chưa có | M12 — installer + signing prep |
+| TD-009 | Tree refresh N+1 queries | Thấp | **RESOLVED (M12)** — `hierarchy_snapshot()` 6 queries cố định; benchmark trong `tests/integration/test_performance.py` | — |
+| TD-010 | Code signing / MSI / auto-update | Thấp | **PARTIALLY RESOLVED (M12)** — Inno Setup script + code signing prep + update architecture docs; build installer NOT_VERIFIED (chưa cài Inno Setup); chưa có chứng chỉ | Khi có chứng chỉ doanh nghiệp |
 | TD-011 | Chưa có security review chính thức | Trung bình | **CONFIRMED** — audit thủ công có (`docs/SECURITY_AUDIT.md`); ANBM `/security-review` NOT_VERIFIED (cần Sandbox) | M08 — `docs/SECURITY_REVIEW.md` |
 
 ## Ghi chú audit

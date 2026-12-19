@@ -1,5 +1,24 @@
 # AFET — Changelog
 
+## [M12 — Performance & Distribution] — 2026-12-19
+
+### Added
+
+- `ProjectService.hierarchy_snapshot()` + `HierarchySnapshot` — load toàn bộ cây Plant→Device trong **6 queries cố định** (một per table) thay vì N+1.
+- `tests/integration/test_performance.py` — 3 benchmarks: đếm query (đúng 6), thời gian load cây trung bình (<1s), đầy đủ các cấp.
+- `scripts/installer.iss` — Inno Setup script tạo installer Windows từ `dist/AFET/` (giữ dữ liệu người dùng khi uninstall).
+- `docs/RELEASE_CHECKLIST.md` — thêm mục Installer, Code signing (signtool commands), Update architecture (không auto-update âm thầm).
+
+### Changed
+
+- `MainWindow._refresh_explorer()` dùng `hierarchy_snapshot()` — loại bỏ N+1 queries.
+
+### Verified
+
+- 289/289 tests pass; ruff clean.
+- Installer build: NOT_VERIFIED (chưa cài Inno Setup trên máy này).
+- Code signing: NOT_APPLICABLE (chưa có chứng chỉ doanh nghiệp).
+
 ## [M11 — Production & Knowledge] — 2026-12-19
 
 ### Verified (TD-007 đã giải quyết ở `e7a15ef`)

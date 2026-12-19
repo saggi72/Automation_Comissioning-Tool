@@ -1,5 +1,51 @@
 # AFET — Test Report
 
+## M12 — Performance & Distribution (2026-12-19)
+
+### Kết quả
+
+| Loại test | Số lượng | Kết quả |
+|---|---|---|
+| Static checks (ruff) | — | PASS — All checks passed |
+| Unit tests | 87 | PASS |
+| Integration tests (bao gồm 3 performance benchmarks mới) | 179 | PASS |
+| UI smoke tests (pytest-qt, offscreen) | 23 | PASS |
+| **Tổng** | **289** | **PASS** |
+
+### Lệnh đã chạy
+
+```bash
+ruff check afet tests scripts
+# All checks passed!
+
+python -m pytest tests/ -q
+# 289 passed
+```
+
+### Phạm vi M12 — Performance & Distribution
+
+- **TD-009 (query optimization):** `hierarchy_snapshot()` load toàn bộ cây trong 6 queries cố định; benchmark xác nhận đúng 6 queries bất kể kích thước cây (test với 64 devices), load <1s với cây 486 nodes.
+- **TD-010 (distribution):**
+  - `scripts/installer.iss` — Inno Setup installer script (giữ dữ liệu `%LOCALAPPDATA%\AFET` khi uninstall).
+  - Code signing preparation — signtool commands trong release checklist.
+  - Update architecture — manual update qua GitHub Releases, không auto-update âm thầm; rollback an toàn (migrations chỉ thêm).
+
+### Quality Gate M12
+
+| Hạng mục | Trạng thái |
+|---|---|
+| Static checks | PASS |
+| Unit tests | PASS |
+| Integration tests | PASS |
+| Regression tests | PASS |
+| UI smoke tests | PASS |
+| Performance benchmarks | PASS — 6 queries cố định, <1s |
+| Database migration tests | NOT_APPLICABLE — không đổi schema |
+| Packaging validation | PASS (PyInstaller từ M07/M09) |
+| Installer build | NOT_VERIFIED — chưa cài Inno Setup |
+| Code signing | NOT_APPLICABLE — chưa có chứng chỉ |
+| Documentation update | PASS |
+
 ## M11 — Production & Knowledge (2026-12-19)
 
 ### Kết quả

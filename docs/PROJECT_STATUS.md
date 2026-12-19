@@ -126,6 +126,21 @@ Repository là project khởi tạo trống. Toàn bộ AFET được xây dựn
 
 ---
 
+# Cập nhật M12 — Performance & Distribution (post-v1.0.0, 2026-12-19)
+
+## Trạng thái: IMPLEMENTED — Quality Gate PASS (installer build NOT_VERIFIED)
+
+| Hạng mục | Trạng thái | Ghi chú |
+|---|---|---|
+| TD-009 Query optimization | PASS | `hierarchy_snapshot()` — 6 queries cố định; benchmark xác nhận |
+| TD-010 Installer script | PASS (script) | `scripts/installer.iss`; build NOT_VERIFIED (chưa cài Inno Setup) |
+| TD-010 Code signing prep | PASS (docs) | signtool commands trong release checklist; chưa có chứng chỉ |
+| TD-010 Update architecture | PASS (docs) | Manual update, không auto-update âm thầm |
+| Tests | PASS | 289/289 |
+| Static checks | PASS | ruff All checks passed |
+
+---
+
 # Cập nhật M11 — Production & Knowledge (post-v1.0.0, 2026-12-19)
 
 ## Trạng thái: VERIFIED + bổ sung Alarm Pareto — Quality Gate PASS
