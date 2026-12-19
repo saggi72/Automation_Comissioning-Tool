@@ -5,7 +5,6 @@ All queries exclude soft-deleted rows. Deletes are soft deletes.
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
 from typing import Generic, TypeVar
 
 from sqlalchemy import select
@@ -13,12 +12,9 @@ from sqlalchemy.orm import Session
 
 from afet.domain import entities
 from afet.infrastructure.db import models
+from afet.infrastructure.db.models import utcnow as _utcnow
 
 T = TypeVar("T")
-
-
-def _utcnow() -> datetime:
-    return datetime.now(timezone.utc)
 
 
 class BaseRepository(Generic[T]):

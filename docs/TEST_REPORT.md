@@ -24,7 +24,7 @@ pip-audit -r requirements.txt
 ### Phạm vi M08 — Security & Quality
 
 - **TD-008 (timestamp consistency):** `UTCDateTime` TypeDecorator — naive UTC trong DB, tz-aware UTC trong ứng dụng. 6 tests: reload tz-aware, naive→UTC, aware(+7)→UTC, soft-delete, update refresh, nullable round-trip.
-- **Tương thích ngược:** DB thực tế (2 projects, 4 devices, naive timestamps) đọc ra tz-aware UTC đúng — không cần migration.
+- **Tương thích ngược:** DB thực tế tại `%LOCALAPPDATA%\AFET\afet.db` (naive timestamps) đọc ra tz-aware UTC đúng — không cần migration.
 - **TD-011 (security review):** `docs/SECURITY_REVIEW.md` — audit thủ công + pip-audit PASS. ANBM chính thức: NOT_VERIFIED (cần Sandbox).
 - **Dependency audit:** pip-audit không phát hiện lỗ hổng.
 

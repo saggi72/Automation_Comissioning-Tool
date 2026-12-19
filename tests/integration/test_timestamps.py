@@ -9,17 +9,13 @@ from __future__ import annotations
 
 from datetime import datetime, timedelta, timezone
 
-import pytest
-
-from afet.domain.entities import Device
+from afet.domain.entities import Checklist, Project
 from afet.infrastructure.db import repositories as repo
 
 
 def test_created_at_is_tz_aware_utc_after_reload(session_factory):
     with session_factory() as session:
-        project = repo.ProjectRepository(session).add(
-            __import__("afet.domain.entities", fromlist=["Project"]).Project(name="P")
-        )
+        project = repo.ProjectRepository(session).add(Project(name="P"))
         session.commit()
         project_id = project.id
 
@@ -33,9 +29,7 @@ def test_created_at_is_tz_aware_utc_after_reload(session_factory):
 def test_naive_datetime_is_treated_as_utc(session_factory):
     naive = datetime(2026, 1, 15, 10, 30, 0)
     with session_factory() as session:
-        project = repo.ProjectRepository(session).add(
-            __import__("afet.domain.entities", fromlist=["Project"]).Project(name="P")
-        )
+        project = repo.ProjectRepository(session).add(Project(name="P"))
         session.flush()
         row = session.get(repo.models.ProjectModel, project.id)
         row.created_at = naive
@@ -51,9 +45,7 @@ def test_aware_datetime_in_other_timezone_is_converted_to_utc(session_factory):
     # 17:00 at UTC+7 == 10:00 UTC
     aware = datetime(2026, 1, 15, 17, 0, 0, tzinfo=timezone(timedelta(hours=7)))
     with session_factory() as session:
-        project = repo.ProjectRepository(session).add(
-            __import__("afet.domain.entities", fromlist=["Project"]).Project(name="P")
-        )
+        project = repo.ProjectRepository(session).add(Project(name="P"))
         session.flush()
         row = session.get(repo.models.ProjectModel, project.id)
         row.created_at = aware
@@ -67,9 +59,7 @@ def test_aware_datetime_in_other_timezone_is_converted_to_utc(session_factory):
 
 def test_soft_delete_sets_tz_aware_deleted_at(session_factory):
     with session_factory() as session:
-        project = repo.ProjectRepository(session).add(
-            __import__("afet.domain.entities", fromlist=["Project"]).Project(name="P")
-        )
+        project = repo.ProjectRepository(session).add(Project(name="P"))
         session.commit()
         project_id = project.id
 
@@ -86,9 +76,7 @@ def test_soft_delete_sets_tz_aware_deleted_at(session_factory):
 
 def test_updated_at_refreshes_on_update(session_factory):
     with session_factory() as session:
-        project = repo.ProjectRepository(session).add(
-            __import__("afet.domain.entities", fromlist=["Project"]).Project(name="P")
-        )
+        project = repo.ProjectRepository(session).add(Project(name="P"))
         session.commit()
         project_id = project.id
         first_updated = project.updated_at
@@ -100,24 +88,31 @@ def test_updated_at_refreshes_on_update(session_factory):
         updated = projects.update(project)
         session.commit()
 
-    assert updated.updated_at >= first_updated
+    # The repository sets updated_at explicitly on every update, and the two
+    # calls are separated by a commit round-trip, so strict inequality holds.
+    assert updated.updated_at > first_updated
     assert updated.updated_at.tzinfo is not None
 
 
-def test_device_tested_at_roundtrip_is_tz_aware(session_factory, service):
-    """Nullable timestamp columns also round-trip as tz-aware UTC."""
+def test_nullable_signed_off_at_roundtrip_is_tz_aware(session_factory, service):
+    """Nullable timestamp columns (Checklist.signed_off_at) also round-trip as tz-aware UTC."""
     project = service.create_project("P")
     plant = service.create_plant(project.id, "PL")
     line = service.create_line(plant.id, "L")
     machine = service.create_machine(line.id, "M")
-    station = service.create_station(machine.id, "S")
-    device = service.create_device(Device(station_id=station.id, device_id="D1", name="Device 1"))
 
     with session_factory() as session:
-        row = session.get(repo.models.DeviceModel, device.id)
-        row.created_at = datetime(2026, 2, 1, 8, 0, 0, tzinfo=timezone.utc)
+        checklist = repo.ChecklistRepository(session).add(
+            Checklist(name="FAT", machine_id=machine.id)
+        )
+        session.commit()
+        checklist_id = checklist.id
+
+    with session_factory() as session:
+        row = session.get(repo.models.ChecklistModel, checklist_id)
+        row.signed_off_at = datetime(2026, 2, 1, 8, 0, 0, tzinfo=timezone.utc)
         session.commit()
 
     with session_factory() as session:
-        reloaded = repo.DeviceRepository(session).get(device.id)
-    assert reloaded.created_at == datetime(2026, 2, 1, 8, 0, 0, tzinfo=timezone.utc)
+        reloaded = repo.ChecklistRepository(session).get(checklist_id)
+    assert reloaded.signed_off_at == datetime(2026, 2, 1, 8, 0, 0, tzinfo=timezone.utc)

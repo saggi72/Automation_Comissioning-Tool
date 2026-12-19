@@ -36,7 +36,7 @@
 - **Bind:** tz-aware → chuyển UTC + strip tzinfo; naive → giả định đã là UTC (định dạng lưu trữ lịch sử).
 - **Result:** naive → gắn tzinfo UTC; aware → chuyển UTC.
 
-**Migration strategy:** Không cần migration schema — dữ liệu đã lưu là UTC naive. Đã xác minh với DB thực tế (2 projects, 4 devices): đọc ra tz-aware UTC đúng.
+**Migration strategy:** Không cần migration schema — dữ liệu đã lưu là UTC naive. Đã xác minh với DB thực tế tại `%LOCALAPPDATA%\AFET\afet.db`: dữ liệu cũ đọc ra tz-aware UTC đúng.
 
 **Tests:** `tests/integration/test_timestamps.py` — 6 tests:
 1. `created_at` tz-aware UTC sau reload.
