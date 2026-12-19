@@ -268,6 +268,23 @@ QTabBar::tab:selected {{
     border-bottom: 2px solid {PALETTE.accent};
 }}
 
+/* ---- Checkboxes ---- */
+QCheckBox {{
+    color: {PALETTE.text};
+    spacing: 8px;
+}}
+QCheckBox::indicator {{
+    width: 16px;
+    height: 16px;
+    border: 1px solid {PALETTE.border};
+    border-radius: 3px;
+    background-color: {PALETTE.bg};
+}}
+QCheckBox::indicator:checked {{
+    background-color: {PALETTE.accent};
+    border-color: {PALETTE.accent};
+}}
+
 /* ---- Scrollbars ---- */
 QScrollBar:vertical {{
     background: {PALETTE.bg_alt};
