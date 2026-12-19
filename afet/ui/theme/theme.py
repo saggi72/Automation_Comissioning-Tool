@@ -158,6 +158,29 @@ QLabel#SectionTitle {{
     font-size: 14px;
 }}
 
+/* ---- Scroll areas ---- */
+QScrollArea {{
+    background: transparent;
+    border: none;
+}}
+QScrollArea > QWidget > QWidget {{
+    background: transparent;
+}}
+
+/* ---- Splitters ---- */
+QSplitter {{
+    background: transparent;
+}}
+QSplitter::handle {{
+    background-color: {PALETTE.border};
+}}
+QSplitter::handle:horizontal {{
+    width: 4px;
+}}
+QSplitter::handle:vertical {{
+    height: 4px;
+}}
+
 /* ---- Buttons ---- */
 QPushButton {{
     background-color: {PALETTE.surface_alt};
@@ -302,6 +325,9 @@ QScrollBar::handle:vertical:hover {{
 QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {{
     height: 0;
 }}
+QScrollBar::add-page:vertical, QScrollBar::sub-page:vertical {{
+    background: transparent;
+}}
 QScrollBar:horizontal {{
     background: {PALETTE.bg_alt};
     height: 10px;
@@ -314,6 +340,9 @@ QScrollBar::handle:horizontal {{
 }}
 QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal {{
     width: 0;
+}}
+QScrollBar::add-page:horizontal, QScrollBar::sub-page:horizontal {{
+    background: transparent;
 }}
 
 /* ---- Status bar ---- */
